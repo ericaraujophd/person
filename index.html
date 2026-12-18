@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cornerstone: Person, a sketchbook</title>
+<meta name="description" content="A sketchbook of CTS 5710 Cornerstone: Person, Fall 2026: the ideas, readings, practices and my own responses, one page per class.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   Design plan
+   Layout idea: a sketchbook read top to bottom. Each class meeting is one
+   "spread" on its own sheet, a pen sketch on the left and the notes on the
+   right, tinted by a single watercolor wash per spread.
+   Type: Reenie Beanie (real pen ink) for titles, quotes and margin notes;
+   A typewriter face (Special Elite) for the printed text.
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #f7f0e0;        /* page behind the sheets */
+  --sheet: #fdf9ef;        /* one sheet of the sketchbook */
+  --ink: #222434;          /* pen */
+  --ink-soft: #5b5d6e;     /* captions */
+  --line: #d9cfb8;         /* sheet edges, dividers */
+  --wash-alpha: 52%;       /* strength of the watercolor */
+  --pen: 'Reenie Beanie', 'Segoe Print', 'Bradley Hand', cursive;
+  --body: 'Special Elite', 'Courier Prime', 'Courier New', monospace;  /* typewriter */
+  --blue: #8fc3e8; --gold: #f2c46d; --green: #a6d6bc; --lilac: #b7b7ec;
+  --rose: #eeb6cf; --peach: #ffcfa0; --night: #9aa3d8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151722; --sheet: #1e212e; --ink: #ece6d6; --ink-soft: #a7a9b8; --line: #343849;
+    --wash-alpha: 30%;
+    --blue: #5e92b8; --gold: #c9964a; --green: #6aa086; --lilac: #7f7fc4;
+    --rose: #bb7f9a; --peach: #c98e5e; --night: #6870a8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151722; --sheet: #1e212e; --ink: #ece6d6; --ink-soft: #a7a9b8; --line: #343849;
+  --wash-alpha: 30%;
+  --blue: #5e92b8; --gold: #c9964a; --green: #6aa086; --lilac: #7f7fc4;
+  --rose: #bb7f9a; --peach: #c98e5e; --night: #6870a8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 15px/1.6 var(--body);
+}
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 80px; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--pen); font-weight: 400; margin: 0; text-wrap: balance; line-height: 1.02; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+
+/* ----- sheet -------------------------------------------------------- */
+.sheet {
+  position: relative; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px;
+  padding: 30px 32px 28px; overflow: hidden; scroll-margin-top: 16px;
+  box-shadow: 0 1px 0 var(--line), 0 14px 30px -22px rgba(30, 24, 10, .45);
+}
+.sheet::before {  /* the watercolor: two soft pools in the spread's own color */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 52% at 18% 38%, color-mix(in srgb, var(--w, var(--gold)) var(--wash-alpha), transparent), transparent 70%),
+    radial-gradient(ellipse 30% 34% at 92% 6%, color-mix(in srgb, var(--w, var(--gold)) calc(var(--wash-alpha) * .7), transparent), transparent 72%);
+}
+/* paper grain: a tiny inline noise tile, so a sheet reads as paper rather than a flat panel */
+.sheet { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); padding-left: 44px; }
+/* a quiet binding edge: just a soft shadow on the left, no holes */
+.sheet::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 28px; pointer-events: none;
+  background: linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent), transparent); }
+.sheet > * { position: relative; }
+.nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; overflow-x: auto; padding: 8px 4px; margin: -8px -4px 0; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); scrollbar-width: thin; }
+.nav a { flex: none; font-family: var(--pen); font-size: 1.3rem; line-height: 1; text-decoration: none; padding: 3px 12px 4px; border: 1.5px solid var(--ink); border-radius: 999px 900px 999px 920px; background: color-mix(in srgb, var(--w, var(--sheet)) 45%, var(--sheet)); }
+.nav a:hover { background: color-mix(in srgb, var(--w, var(--sheet)) 80%, var(--sheet)); }
+.skwrap { position: sticky; top: 64px;  /* the drawing stays beside the text while the notes scroll */ padding: 8px 4px 0; transform: rotate(-1.4deg); }
+.skwrap::before { content: ""; position: absolute; left: 50%; top: -6px; width: 84px; height: 22px; transform: translateX(-50%) rotate(2deg); background: color-mix(in srgb, var(--gold) 60%, transparent); opacity: .75; box-shadow: 0 1px 0 rgba(0,0,0,.08); z-index: 1; }
+.spread:nth-child(even) .skwrap { transform: rotate(1.2deg); }
+/* my words: a note pasted onto the page in the spread's own color */
+.resp { margin-top: 18px; padding: 16px 22px 12px; background: color-mix(in srgb, var(--w, var(--gold)) 26%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--w, var(--gold)) 60%, var(--line)); border-radius: 3px 14px 4px 10px; transform: rotate(-.4deg); box-shadow: 0 8px 14px -12px rgba(30,24,10,.5); }
+.resp .label { margin-top: 0; font-size: 1.7rem; }
+.resp p { font-family: var(--pen); font-size: 1.65rem; line-height: 1.08; margin: 8px 0; }
+.resp p.qod { font-size: 1.3rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
+.resp p.qod b { font-weight: 400; color: var(--ink); }
+
+
+/* ----- cover -------------------------------------------------------- */
+.cover { --w: var(--gold); padding: 44px 32px 34px 44px; }
+.cover .kicker { font-family: var(--body); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.cover h1 { font-size: clamp(3.6rem, 10vw, 6.4rem); margin: 8px 0 4px; }
+.cover .sub { font-family: var(--pen); font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--ink-soft); max-width: 30ch; line-height: 1.05; }
+.cover .trail { position: absolute; right: -10px; top: 8px; width: min(48%, 420px); opacity: .9; }
+.goals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+.goal { border-top: 2px solid var(--ink); padding-top: 8px; }
+.goal b { font-family: var(--pen); font-weight: 400; font-size: 1.7rem; display: block; line-height: 1; }
+.goal span { font-size: .88rem; color: var(--ink-soft); display: block; margin-top: 4px; }
+.heart { margin-top: 26px; font-family: var(--pen); font-size: 1.9rem; line-height: 1.1; max-width: 34ch; }
+.heart small { display: block; font-family: var(--body); font-size: .78rem; letter-spacing: .06em; color: var(--ink-soft); margin-top: 6px; }
+
+/* ----- contents ----------------------------------------------------- */
+.toc { --w: var(--blue); }
+.toc h2 { font-size: 2.4rem; margin-bottom: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 22px; }
+.toc a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; padding: 5px 4px; border-bottom: 1px dashed var(--line); }
+.toc a:hover { border-bottom-color: var(--ink); }
+.toc .d { font-family: var(--pen); font-size: 1.35rem; min-width: 3.6em; color: var(--ink-soft); }
+.toc .t { font-size: .95rem; line-height: 1.25; }
+.toc .t b { display: block; font-weight: 400; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.toc .t em { display: block; font-style: normal; color: var(--ink-soft); font-size: .86rem; margin-top: 2px; }
+.toc .t i { display: block; font-style: normal; font-family: var(--pen); font-size: 1.15rem; margin-top: 2px; }
+.toc a { align-items: flex-start; }
+.toc .dot { margin-top: 8px; }
+.toc .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--w); flex: none; align-self: center; box-shadow: 0 0 0 1px var(--ink-soft); }
+
+/* ----- spread ------------------------------------------------------- */
+.spread .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.date { font-family: var(--pen); font-size: 1.7rem; border: 1.5px solid var(--ink); border-radius: 999px 900px 999px 920px; padding: 0 14px 2px; line-height: 1.25; }
+.spread h2 { font-size: clamp(2.3rem, 5.4vw, 3.4rem); }
+.unit { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-left: auto; }
+.body { display: grid; grid-template-columns: minmax(240px, 38%) 1fr; gap: 12px 34px; align-items: start; margin-top: 10px; }
+.sk { width: 100%; height: auto; display: block; }
+.sk .pen { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.sk .ghost { opacity: .33; }
+.sk .solid { fill: var(--ink); stroke: none; }
+.sk text { font-family: var(--pen); fill: var(--ink); }
+.idea p { margin: 0 0 8px; }
+.idea ul { margin: 6px 0 4px; padding-left: 1.15em; }
+.idea li { margin: 2px 0; }
+.label { font-family: var(--pen); font-size: 1.55rem; line-height: 1; display: inline-block; margin: 14px 0 4px; border-bottom: 1.5px solid var(--ink); padding: 0 6px 1px 0; }
+.idea .label:first-child { margin-top: 0; }
+.readings { font-size: .93rem; color: var(--ink-soft); margin: 0; padding-left: 1.1em; }
+.readings b { color: var(--ink); font-weight: 400; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.quote { font-family: var(--pen); font-size: clamp(1.7rem, 3.2vw, 2.15rem); line-height: 1.05; margin: 16px 0 2px; padding-left: 16px; border-left: 3px solid var(--w, var(--gold)); }
+.quote cite { display: block; font: 400 .8rem/1.3 var(--body); color: var(--ink-soft); margin-top: 6px; letter-spacing: .01em; }
+.strip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.strip > div p { margin: 0 0 6px; font-size: .95rem; }
+.strip .sit p { font-size: 1.6rem; line-height: 1.05; }
+.mine { font-family: var(--pen); }
+.mine p { font-family: var(--pen); font-size: 1.5rem; margin: 0 0 6px; }
+.sit { font-family: var(--pen); font-size: 1.6rem; line-height: 1.05; }
+.sit p { font-family: var(--pen); font-size: 1.6rem; margin: 0 0 6px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 0; }
+.chip { font-size: .76rem; letter-spacing: .03em; border: 1px solid var(--ink-soft); border-radius: 999px; padding: 1px 10px; color: var(--ink-soft); background: color-mix(in srgb, var(--sheet) 80%, transparent); }
+/* ----- threads, practices, questions -------------------------------- */
+.sec h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); margin-bottom: 4px; }
+.sec .lede { color: var(--ink-soft); margin: 0 0 18px; max-width: 62ch; }
+.threads { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px 28px; }
+.thread { border-top: 2px solid var(--ink); padding-top: 8px; }
+.thread h3 { font-size: 2rem; }
+.thread p { margin: 6px 0; font-size: .95rem; }
+.thread .q { font-family: var(--pen); font-size: 1.45rem; line-height: 1.05; margin: 8px 0; }
+.thread .chips a { text-decoration: none; }
+.ledger { display: grid; gap: 16px; }
+.prac { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; padding: 12px 0; border-top: 1px dashed var(--line); }
+.prac h3 { font-size: 1.9rem; }
+.prac .when { font-size: .8rem; color: var(--ink-soft); letter-spacing: .04em; display: block; margin-top: 3px; }
+.prac p { margin: 0 0 6px; font-size: .96rem; }
+.prac .mine p { font-size: 1.45rem; }
+.qs { counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; }
+.qs div { font-family: var(--pen); font-size: 1.75rem; line-height: 1.05; padding: 10px 0 10px 40px; border-bottom: 1px dashed var(--line); position: relative; counter-increment: q; }
+.qs div::before { content: counter(q); position: absolute; left: 0; top: 8px; width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%; text-align: center; font-size: 1.3rem; line-height: 27px; }
+.qs small { display: block; font: 400 .76rem/1.3 var(--body); color: var(--ink-soft); margin-top: 4px; }
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 20px; margin: 12px 0 4px; counter-reset: s; }
+.rule div { border-top: 2px solid var(--ink); padding-top: 6px; counter-increment: s; }
+.rule b { font-family: var(--pen); font-weight: 400; font-size: 1.7rem; display: block; line-height: 1; }
+.rule b::before { content: counter(s) "  "; color: var(--ink-soft); }
+.rule span { font-size: .9rem; color: var(--ink-soft); display: block; margin-top: 4px; }
+.foot { text-align: center; color: var(--ink-soft); font-size: .85rem; padding-top: 6px; }
+
+@media (max-width: 760px) {
+  .sheet { padding: 22px 16px 22px 26px; }
+  .body { grid-template-columns: 1fr; }
+  .sk { max-width: 300px; margin: 0 auto; }
+  .skwrap { position: relative; top: 0; }
+  .cover { padding-left: 26px; }
+  .strip { grid-template-columns: 1fr; }
+  .goals { grid-template-columns: 1fr 1fr; }
+  .cover .trail { display: none; }
+  .prac { grid-template-columns: 1fr; }
+  .unit { margin-left: 0; }
+}
+@media print {
+  /* A real print layout, not the screen page shrunk: each sheet is one Letter landscape page,
+     text sized for paper, and nothing left half empty. */
+  @page { size: 11in 8.5in; margin: 0; }
+  :root { --wash-alpha: 46%; }
+  html, body { background: #fff; font-size: 15px; line-height: 1.45; }
+  main { max-width: none; padding: 0; gap: 0; display: block; }
+  .nav, .foot { display: none; }
+  .sheet { width: 11in; height: 8.5in; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
+           break-after: page; padding: .42in .5in .3in .6in; display: flex; flex-direction: column; }
+  .sheet::after { width: 22px; }
+  .skwrap { position: relative; top: 0; padding-top: 14px; }
+  .skwrap::before { top: 4px; }
+  .spread .top { margin-bottom: 0; }
+  .spread h2 { font-size: 3rem; }
+  .date { font-size: 1.4rem; }
+  .body { grid-template-columns: 3.2in 1fr; gap: 0 .35in; margin-top: 12px; flex: 1 1 auto; min-height: 0; }
+  .label { font-size: 1.4rem; margin: 10px 0 3px; }
+  .idea p { margin: 0 0 5px; }
+  .readings { font-size: .84rem; line-height: 1.35; }
+  .quote { font-size: 1.5rem; margin: 10px 0 0; padding-left: 12px; }
+  .quote cite { font-size: .72rem; margin-top: 2px; }
+  .strip { margin-top: 8px; padding-top: 8px; gap: 0 .3in; }
+  .strip > div p { font-size: .88rem; margin: 0; }
+  .strip .sit p { font-size: 1.5rem; }
+  .resp { margin-top: 8px; padding: 8px 16px 6px; transform: none; box-shadow: none; }
+  .resp .label { font-size: 1.3rem; }
+  .resp p { font-size: 1.45rem; margin: 3px 0; }
+  .resp p.qod { font-size: 1.15rem; margin-top: 4px; padding-top: 4px; }
+  .rule { gap: 6px 12px; margin: 6px 0 2px; }
+  .rule b { font-size: 1.3rem; } .rule span { font-size: .78rem; }
+  .chips { margin: 0; } .chip { font-size: .7rem; }
+  .sec h2 { font-size: 2.2rem; } .sec .lede { margin-bottom: 8px; }
+  .threads { grid-template-columns: repeat(3, 1fr); gap: 8px 22px; }
+  .thread h3 { font-size: 1.5rem; } .thread p { margin: 3px 0; font-size: .8rem; } .thread .q { font-size: 1.1rem; margin: 4px 0; }
+  .prac { padding: 5px 0; } .prac h3 { font-size: 1.4rem; } .prac p { font-size: .82rem; margin: 0 0 2px; } .prac .mine p { font-size: 1.15rem; }
+  .qs div { font-size: 1.35rem; padding: 5px 0 5px 36px; }
+  .toc h2 { font-size: 2.2rem; margin-bottom: 6px; } .toc ol { gap: 2px 18px; grid-template-columns: repeat(2, 1fr); } .toc .t em { font-size: .72rem; } .toc .t i { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main id="top">
+<nav class="nav" id="nav" aria-label="Jump to a class"></nav>
+
+<!-- ================= COVER ================= -->
+<section class="sheet cover" aria-labelledby="cover-title">
+  <svg class="trail sk" id="trail" viewBox="0 0 420 300" aria-hidden="true"></svg>
+  <div class="kicker">CTS 5710 &middot; Fall 2026 &middot; Prof. David Rylaarsdam &middot; Mondays 1:30</div>
+  <h1 id="cover-title">Cornerstone: Person</h1>
+  <div class="sub">A sketchbook of the semester: the ideas, the readings, the practices, and what I wrote.</div>
+  <div class="goals">
+    <div class="goal"><b>Context</b><span>How my history, beliefs and behavior shape my ability to love God and others.</span></div>
+    <div class="goal"><b>Gospel</b><span>The basic disciplines of the Christian life, and the fruit they can bear in disciples.</span></div>
+    <div class="goal"><b>Calling</b><span>Encouraging personal and shared formation through the classic disciplines.</span></div>
+    <div class="goal"><b>Person</b><span>Practices that sustain a soft heart and a thick skin, and a Rhythm of Life with others beside me.</span></div>
+  </div>
+  <div class="heart">Our task is to practice the disciplines, then to say how these habits will help us lead and serve in the church.
+    <small>From the course goals in the syllabus</small></div>
+  <div class="heart" style="margin-top:18px">“If you are a theologian, you will pray truly, and if you pray truly, you will be a theologian.”
+    <small>Evagrius Ponticus, Praktikos 60</small></div>
+</section>
+
+<!-- ================= CONTENTS ================= -->
+<section class="sheet toc" aria-labelledby="toc-title">
+  <h2 id="toc-title">The twelve Mondays, and the Rhythm</h2>
+  <ol id="toc"></ol>
+</section>
+
+<!-- spreads are drawn here -->
+<div id="spreads" style="display:contents"></div>
+
+<!-- ================= THREADS ================= -->
+<section class="sheet sec" id="threads" style="--w: var(--lilac)" aria-labelledby="thr-title">
+  <h2 id="thr-title">Threads that ran through the term</h2>
+  <p class="lede">The same few ideas kept coming back in different clothes. Each thread lists where it showed up.</p>
+  <div class="threads" id="thread-list"></div>
+</section>
+
+<!-- ================= PRACTICES ================= -->
+<section class="sheet sec" id="practices" style="--w: var(--green)" aria-labelledby="prac-title">
+  <h2 id="prac-title">Practices, one by one</h2>
+  <p class="lede">Six practices were assigned. Where I wrote about one, my own words are here.</p>
+  <div class="ledger" id="ledger"></div>
+</section>
+
+<!-- ================= QUESTIONS ================= -->
+<section class="sheet sec" id="questions" style="--w: var(--rose)" aria-labelledby="q-title">
+  <h2 id="q-title">Questions to sit with</h2>
+  <p class="lede">All of these came from the course: the slides, the syllabus, or the readings. Read one slowly.</p>
+  <div class="qs" id="q-list"></div>
+</section>
+
+<p class="foot">Made from the syllabus, the class slides, the readings and my own responses.</p>
+</main>
+
+<script>
+/* ===================================================================
+   SKETCH HELPERS
+   A tiny pen-sketch engine: every shape is drawn as a smooth curve
+   through slightly jittered points, then drawn a second time fainter
+   and more wobbly (the "ghost" pass), like a pencil going over a line.
+   The jitter comes from a seeded generator, so a sketch looks the same
+   on every visit.
+   =================================================================== */
+function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+
+function Sk(seed, washColor) {
+  const r = rng(seed), J = a => (r() - .5) * 2 * a, parts = [], under = [];
+  const f = n => n.toFixed(1);
+  // Catmull-Rom spline through points -> cubic bezier path string
+  const spline = (p, closed) => {
+    const n = p.length, g = i => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+    let d = `M${f(p[0][0])},${f(p[0][1])}`;
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const a = g(i - 1), b = g(i), c = g(i + 1), e = g(i + 2);
+      d += `C${f(b[0] + (c[0] - a[0]) / 6)},${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)},${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])},${f(c[1])}`;
+    }
+    return d;
+  };
+  const jit = (pts, a) => pts.map(([x, y]) => [x + J(a), y + J(a)]);
+  const api = {
+    // open or closed curve through the given points
+    path(pts, o = {}) {
+      const w = o.w || 2.2, wob = o.wob == null ? 1.1 : o.wob, closed = !!o.closed;
+      parts.push(`<path class="pen" d="${spline(jit(pts, wob), closed)}" stroke-width="${w}"/>`);
+      parts.push(`<path class="pen ghost" d="${spline(jit(pts, wob * 1.8), closed)}" stroke-width="${w * .6}"/>`);
+      return api;
+    },
+    line(x1, y1, x2, y2, o = {}) {
+      const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 28)), pts = [];
+      for (let i = 0; i <= n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]);
+      return api.path(pts, o);
+    },
+    ell(cx, cy, rx, ry, o = {}) {           // a loop that overshoots its start, like a real pen
+      const pts = [], a0 = r() * 6.28, n = 16;
+      for (let i = 0; i <= n; i++) {
+        const a = a0 + i / n * 6.28 * 1.05;
+        pts.push([cx + Math.cos(a) * rx * (1 + J(.02)), cy + Math.sin(a) * ry * (1 + J(.02))]);
+      }
+      return api.path(pts, o);
+    },
+    rect(x, y, w, h, o = {}) { api.line(x, y, x + w, y, o).line(x + w, y, x + w, y + h, o).line(x + w, y + h, x, y + h, o).line(x, y + h, x, y, o); return api; },
+    arc(cx, cy, rx, ry, a0, a1, o = {}) {   // angles in degrees, y down
+      const pts = [], n = Math.max(4, Math.round(Math.abs(a1 - a0) / 24));
+      for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+      return api.path(pts, o);
+    },
+    star(x, y, s, o = {}) { api.line(x - s, y, x + s, y, o).line(x, y - s, x, y + s, o); const d = s * .55; api.line(x - d, y - d, x + d, y + d, { w: 1.4 }).line(x - d, y + d, x + d, y - d, { w: 1.4 }); return api; },
+    rays(cx, cy, r1, r2, a0, a1, n, o = {}) { for (let i = 0; i < n; i++) { const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180; api.line(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r2, cy + Math.sin(a) * r2, { w: 1.8, ...o }); } return api; },
+    person(x, y, o = {}) {                  // stick figure, head center (x, y); arms: 'down' | 'up'
+      api.ell(x, y, 9, 9).line(x, y + 9, x, y + 44);
+      if (o.arms === 'up') api.line(x, y + 18, x - 22, y - 8).line(x, y + 18, x + 22, y - 8);
+      else api.line(x, y + 20, x - 16, y + 32).line(x, y + 20, x + 16, y + 32);
+      api.line(x, y + 44, x - 12, y + 70).line(x, y + 44, x + 12, y + 70); return api;
+    },
+    text(x, y, s, size = 30, rot = 0) { parts.push(`<text x="${x}" y="${y}" font-size="${size}" transform="rotate(${rot} ${x} ${y})">${s}</text>`); return api; },
+    wash(cx, cy, rx, ry, op = .55) { under.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${washColor}" opacity="${op}" filter="url(#b${seed})"/>`); return api; },
+    svg() {
+      return `<svg class="sk" viewBox="0 0 300 220" aria-hidden="true" focusable="false"><defs><filter id="b${seed}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs>${under.join('')}${parts.join('')}</svg>`;
+    }
+  };
+  return api;
+}
+
+/* One sketch per spread. Canvas is 300 x 220. */
+const SKETCH = {
+  baptism(w) {                             // water, a drop, new life
+    const s = Sk(11, w).wash(150, 105, 110, 80);
+    for (let k = 0; k < 3; k++) { const y = 150 + k * 20, pts = []; for (let i = 0; i <= 10; i++) pts.push([40 + i * 22, y + Math.sin(i * 1.4 + k) * 5]); s.path(pts, { w: 2 }); }
+    s.path([[150, 30], [168, 68], [178, 96], [150, 124], [122, 96], [132, 68]], { closed: true, w: 2.4 });
+    s.line(150, 74, 150, 108).line(137, 88, 163, 88);
+    return s.svg();
+  },
+  sprout(w) {                              // dying and rising: seed under, sprout above
+    const s = Sk(12, w).wash(150, 110, 110, 80);
+    s.path([[24, 124], [80, 118], [140, 126], [200, 118], [276, 124]], { w: 2.4 });
+    s.ell(150, 156, 17, 10).line(142, 154, 158, 159, { w: 1.4 });
+    s.path([[150, 122], [147, 98], [152, 74], [150, 56]], { w: 2.4 });
+    s.path([[150, 80], [122, 62], [100, 70], [126, 88]], { closed: true }).path([[152, 68], [180, 48], [204, 54], [178, 76]], { closed: true });
+    s.ell(52, 50, 15, 15).rays(52, 50, 22, 32, 0, 330, 9);
+    return s.svg();
+  },
+  wheel(w) {                               // Bonhoeffer: spokes meeting in Christ
+    const s = Sk(13, w).wash(150, 110, 110, 90);
+    s.ell(150, 110, 22, 22).line(150, 98, 150, 122).line(140, 108, 160, 108);
+    s.ell(150, 110, 78, 78, { w: 1.8 });
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2, c = Math.cos(a), si = Math.sin(a); s.line(150 + c * 23, 110 + si * 23, 150 + c * 77, 110 + si * 77, { w: 1.6 }); s.ell(150 + c * 92, 110 + si * 92, 8, 8, { w: 1.8 }); }
+    return s.svg();
+  },
+  dawn(w) {                                // silence and solitude: a quiet figure, first light
+    const s = Sk(14, w).wash(160, 130, 120, 70);
+    s.line(20, 172, 282, 172, { w: 2.4 });
+    s.arc(190, 172, 50, 50, 180, 360).rays(190, 172, 60, 80, 195, 345, 7);
+    s.ell(70, 130, 9, 9).line(70, 139, 70, 160).line(70, 148, 88, 153).line(70, 160, 84, 168).line(84, 168, 104, 168);
+    s.ell(70, 170, 20, 6, { w: 1.4 });
+    return s.svg();
+  },
+  hands(w) {                               // simplicity and generosity: open hands, bread, giving
+    const s = Sk(15, w).wash(150, 120, 110, 70);
+    s.path([[54, 140], [76, 166], [116, 180], [150, 174]]).path([[246, 140], [224, 166], [184, 180], [150, 174]]);
+    s.path([[62, 132], [50, 118]], { w: 1.8 }).path([[238, 132], [250, 118]], { w: 1.8 });
+    s.ell(150, 146, 26, 14).line(138, 140, 148, 152, { w: 1.4 }).line(152, 137, 162, 150, { w: 1.4 });
+    s.rays(150, 112, 14, 44, 215, 325, 7, {});
+    s.ell(228, 70, 13, 13).ell(228, 70, 6, 6, { w: 1.2 });
+    return s.svg();
+  },
+  night(w) {                               // prayer and dark nights: moon and stars
+    const s = Sk(16, w).wash(150, 100, 120, 80, .6);
+    const outer = [], inner = [];
+    for (let a = 115; a <= 335; a += 22) outer.push([105 + Math.cos(a * Math.PI / 180) * 38, 84 + Math.sin(a * Math.PI / 180) * 38]);
+    for (let a = 330; a >= 120; a -= 30) inner.push([122 + Math.cos(a * Math.PI / 180) * 31, 76 + Math.sin(a * Math.PI / 180) * 31]);
+    s.path(outer.concat(inner), { closed: true, w: 2.4 });
+    s.star(205, 56, 13).star(245, 100, 8).star(182, 112, 7).star(62, 150, 9).star(258, 40, 6).star(140, 150, 6);
+    s.line(20, 190, 282, 190, { w: 2.2 }).person(210, 120, {}).wash(210, 150, 26, 30, .25);
+    return s.svg();
+  },
+  scales(w) {                              // justice and sabbath: scales in balance
+    const s = Sk(17, w).wash(150, 110, 110, 80);
+    s.line(150, 52, 150, 182).line(106, 182, 194, 182).ell(150, 44, 7, 7);
+    s.line(76, 76, 224, 66);
+    s.line(76, 76, 58, 120).line(76, 76, 96, 120).path([[54, 120], [76, 132], [100, 120]]);
+    s.line(224, 66, 206, 108).line(224, 66, 244, 108).path([[202, 108], [224, 120], [248, 108]]);
+    return s.svg();
+  },
+  book(w) {                                // biblical studies: the open book, the Psalms sung
+    const s = Sk(18, w).wash(150, 115, 120, 75);
+    s.path([[150, 80], [108, 66], [58, 76], [58, 172], [108, 162], [150, 178]]).path([[150, 80], [192, 66], [242, 76], [242, 172], [192, 162], [150, 178]]);
+    s.line(150, 80, 150, 178);
+    for (let i = 0; i < 4; i++) s.path([[72, 98 + i * 14], [90, 95 + i * 14], [110, 99 + i * 14], [132, 96 + i * 14]], { w: 1.4 });
+    s.ell(206, 52, 7, 5).line(213, 52, 213, 24).path([[213, 24], [224, 28], [226, 36]], { w: 1.8 });
+    s.ell(236, 62, 6, 4).line(242, 62, 242, 38, {}).path([[242, 38], [252, 42], [254, 50]], { w: 1.8 });
+    return s.svg();
+  },
+  cup(w) {                                 // gratitude: a warm cup
+    const s = Sk(19, w).wash(150, 120, 100, 70);
+    s.ell(140, 104, 50, 9).path([[90, 104], [93, 148], [110, 170], [170, 170], [187, 148], [190, 104]]);
+    s.path([[190, 116], [214, 116], [218, 142], [188, 150]], { w: 2 });
+    s.ell(140, 176, 72, 10, { w: 1.8 });
+    s.path([[120, 88], [112, 72], [124, 58], [116, 40]], { w: 1.8 }).path([[142, 88], [134, 70], [146, 56], [138, 38]], { w: 1.8 }).path([[164, 88], [156, 72], [168, 58], [160, 42]], { w: 1.8 });
+    return s.svg();
+  },
+  stars(w) {                               // theological studies: books, and looking up at the stars
+    const s = Sk(20, w).wash(150, 110, 120, 80);
+    s.rect(66, 160, 168, 20).rect(78, 140, 144, 20).rect(94, 122, 112, 18);
+    s.line(106, 164, 106, 176, { w: 1.4 }).line(92, 144, 92, 156, { w: 1.4 });
+    s.star(122, 62, 13).star(196, 46, 17).star(160, 96, 9).star(240, 82, 9).star(66, 88, 9);
+    return s.svg();
+  },
+  pear(w) {                                // theological reflection: Augustine and the pear tree
+    const s = Sk(21, w).wash(150, 120, 100, 80);
+    s.path([[150, 72], [165, 82], [170, 102], [184, 126], [190, 150], [172, 176], [150, 184], [128, 176], [110, 150], [116, 126], [130, 102], [135, 82]], { closed: true, w: 2.4 });
+    s.line(150, 72, 153, 48).path([[153, 58], [176, 42], [192, 50], [172, 64]], { closed: true });
+    s.text(52, 96, '?', 54, -12).text(232, 128, '?', 44, 10).text(226, 62, '?', 34, 6);
+    return s.svg();
+  },
+  road(w) {                                // life-long formation: the road and the long horizon
+    const s = Sk(22, w).wash(150, 120, 120, 80);
+    s.path([[86, 204], [128, 156], [140, 118], [148, 92]]).path([[216, 204], [184, 156], [166, 118], [154, 92]]);
+    s.line(20, 90, 282, 90, { w: 2 }).arc(151, 90, 18, 18, 180, 360).rays(151, 90, 25, 38, 200, 340, 5);
+    for (let i = 0; i < 4; i++) { const y = 190 - i * 24, xs = 151 + (i % 2 ? 2 : -2); s.line(xs, y, xs + 1, y - 9, { w: 1.6 }); }
+    s.ell(54, 112, 22, 18).line(54, 130, 54, 154).ell(250, 112, 22, 18).line(250, 130, 250, 154);
+    return s.svg();
+  },
+  rule(w) {                                // rhythm of life: standing, hands lifted, first light
+    const s = Sk(23, w).wash(170, 120, 120, 80);
+    s.line(20, 176, 282, 176, { w: 2.4 });
+    s.arc(206, 176, 46, 46, 180, 360).rays(206, 176, 56, 76, 195, 345, 7);
+    s.person(90, 96, { arms: 'up' });
+    s.rect(26, 164, 36, 12, { w: 1.6 });
+    return s.svg();
+  }
+};
+
+/* ===================================================================
+   CONTENT
+   Quotes marked (slide) come from the class slides. Quotes with a page
+   number were checked word for word against the reading. "mine" is your
+   own text, copied from your responses.
+   =================================================================== */
+const U = [
+{ id:'u1', gist:'The gospel of LIFE, and baptism as identity.', date:'Sep 14', unit:'Unit 1', title:'Integrated formation for ministry', w:'blue', sk:'baptism',
+  idea:[
+    'Theological education is formation for ministry. The first question was what the gospel is, and four "mis-leading gospels" were named: the social club, liberation, God blessing moral people, and forgiveness of sins alone.',
+    'The gospel of LIFE runs from creation to new creation. Baptism preaches it: I belong to Christ in his death and resurrection, I belong to a new community, I am given the Spirit, I am forgiven, I am born again.'],
+  readings:['No readings. Personal Profile posted on Canvas by Sep 16, classmates\u2019 profiles read by Sep 19.'],
+  guest:null,
+  quote:{ t:'The glory of God is the living, thriving human being.', by:'Irenaeus (class slide)' },
+  practice:'Write the Personal Profile, so that classmates know the life experiences and passions each reading is filtered through.',
+  sit:'How can we creatively remember and celebrate our baptism identity?' },
+
+{ id:'u2', gist:'Justification declares holy, sanctification makes holy. Grace opposes earning, not effort.', date:'Sep 21', unit:'Unit 2', title:'Formation through dying and rising', w:'green', sk:'sprout',
+  idea:[
+    'Justification is God declaring us holy: minus sin, plus righteousness. Sanctification is God making us holy: minus dying, plus rising.',
+    'Grace is not opposed to work. It is opposed to earning. We will not be saved through good works, but we will not be saved apart from them.',
+    'Formation: being transformed to the image of Christ by the Holy Spirit, through training, so that we can more fully love and serve God and our neighbor (2 Cor. 3:18; Gal. 4:19).'],
+  readings:['<b>James K. A. Smith</b>, <i>You Are What You Love</i>, ch. 1', '<b>Dallas Willard</b>, \u201cSpiritual Formation as a Part of Salvation\u201d', '<b>Eugene Peterson</b>, \u201cOn Pentecostals, Poets, and Professors\u201d'],
+  guest:null,
+  quote:{ t:'What do you want? That\u2019s the question. It is the first, last, and most fundamental question of Christian discipleship.', by:'James K. A. Smith, You Are What You Love, ch. 1' },
+  quote2:{ t:'Discipline in the spiritual life is doing something in our power that enables us to do what we cannot do by direct effort', by:'Dallas Willard, \u201cSpiritual Formation as a Part of Salvation\u201d' },
+  practice:'Prompt: explain to 8th graders why grace is not opposed to working zealously for sanctification, or say what Peterson thinks seminary should be like.',
+  sit:'Is grace opposed to discipline?' },
+
+{ id:'u3', gist:'Community is mediated by Christ. Mind the hidden curriculum.', date:'Sep 28', unit:'Unit 3', title:'Formation through communal life', w:'lilac', sk:'wheel',
+  idea:[
+    'Bonhoeffer named four dangers to Christian community: loving my dream of community more than the community itself; wanting immediate relationships instead of ones mediated by Jesus; excluding Christ by excluding the weak; and having fellowship as devout believers but not as sinners.',
+    'Ortberg\u2019s hidden curriculum: what a community teaches without meaning to, through who gets noticed, who gets ignored, and how problems are met.'],
+  readings:['<b>Dietrich Bonhoeffer</b>, <i>Life Together</i>, pp. 21\u201357, 66\u201389, 110\u2013122', '<b>John Ortberg</b>, \u201cYour Hidden Curriculum,\u201d <i>Leadership</i> (2009)'],
+  guest:null,
+  quote:{ t:'If there is a contradiction between what\u2019s taught by the formal curriculum and what\u2019s taught by the hidden curriculum, people always believe the hidden curriculum. Always.', by:'John Ortberg, \u201cYour Hidden Curriculum\u201d' },
+  quote2:{ t:'The pious fellowship permits no one to be a sinner.', by:'Bonhoeffer, Life Together (class slide)' },
+  practice:'Practice confession to a person you trust.',
+  sit:'What is the hidden curriculum in my family, my congregation, and at Calvin Seminary?' },
+
+{ id:'u4', gist:'A ministry of absence feeds a ministry of presence.', date:'Oct 5', unit:'Unit 4.1', title:'Silence, solitude and fasting', w:'peach', sk:'dawn',
+  idea:[
+    'Jesus answered the tyranny of the urgent by rising very early and going to a solitary place (Mark 1:35\u201339). A ministry of presence needs a ministry of absence.',
+    'Why do we avoid silence? Hurry culture, how we look when we are busy, fear of God, fear of our own nakedness and brokenness.',
+    'Fasting from technology: all technology forms us, so limits should be chosen on purpose.'],
+  readings:['<b>Kathleen Norris</b>, <i>Amazing Grace</i>, pp. 16\u201317', '<b>Henri Nouwen</b>, <i>The Way of the Heart</i>, solitude (or Sue Monk Kidd, <i>Firstlight</i>)', '<b>Len Vander Zee</b>, \u201cRetreating into Real Life,\u201d <i>The Banner</i> (1999)', '<b>Richard Foster</b>, <i>Celebration of Discipline</i>, ch. 4 on fasting'],
+  guest:null,
+  quote:{ t:'Solitude is the furnace of transformation.', by:'Henri Nouwen, The Way of the Heart, p. 25' },
+  quote2:{ t:'Our frantic busyness may actually be an unconscious escape from having to look seriously at our lives, our relationships, and the true state of our souls.', by:'Vander Zee, \u201cRetreating into Real Life,\u201d The Banner, March 15, 1999' },
+  practice:'Fast for 24 hours.',
+  sit:'Why do I avoid silence and solitude?' },
+
+{ id:'u5', gist:'Desire, simplicity, and limits chosen on purpose.', date:'Oct 26', unit:'Unit 4.2', title:'Chastity, simplicity and generosity', w:'gold', sk:'hands',
+  idea:[
+    'DeYoung: lust reduces desire. It makes pleasure all about me, a self-gratification project, and it is a problem of the heart before it is a problem of the body.',
+    'Technology and the good life: we are limited by nature and limited by calling. Limits should be purposeful, discerned in community, and kept with discipline.',
+    'Foster and Mother Teresa give concrete practices of simplicity and giving. This week also started the prayer practice for the next one.'],
+  readings:['<b>Rebecca Konyndyk DeYoung</b>, <i>Glittering Vices</i>, pp. 159\u2013179', '<b>Mother Teresa</b>, <i>No Greater Love</i>, pp. 38\u201349', '<b>Richard Foster</b>, <i>Celebration of Discipline</i>, pp. 79\u201395 (simplicity)'],
+  guest:null,
+  quote:{ t:'Lust makes sexual pleasure all about me. It is a self-gratification project.', by:'Rebecca Konyndyk DeYoung, Glittering Vices, ch. on chastity' },
+  quote2:{ t:'We are limited by nature. We are also limited by calling.', by:'Class slide, Technology and the good life' },
+  practice:'Begin a prayer practice a week ahead of the Nov 2 response: one of Thompson\u2019s approaches, or praying for your enemies.',
+  sit:'What purposeful limits do I have for phones, the internet, TV, and texting?' },
+
+{ id:'u6', gist:'Prayer is communion and conversation, always the second word.', date:'Nov 2', unit:'Unit 4.3', title:'Prayer and dark nights of the soul', w:'night', sk:'night',
+  idea:[
+    'Prayer is communion and conversation. Communion: silence, the Jesus Prayer, breath prayer, centering prayer, practicing the presence, the Examen. Conversation: listening to Scripture, creation, one another, and circumstances, then speaking.',
+    'What keeps us from praying: busy, proud, risk, insecurity, doubt, lack of desire, misperceptions. The same reasons keep us from silence.',
+    'Dark nights: Jesus is baptized, hears \u201cYou are my Son,\u201d and the Spirit sends him at once into the wilderness (Mark 1).'],
+  readings:['<b>Eugene Peterson</b>, \u201cPraying by the Book,\u201d <i>Working the Angles</i>, pp. 30\u201343', '<b>Marjorie Thompson</b>, <i>Soul Feast</i>, pp. 33\u201355', '<b>Brother Lawrence</b>, <i>The Practice of the Presence of God</i>, pp. 81\u201387'],
+  guest:null,
+  quote:{ t:'prayer is never the first word, it is always the second word.', by:'Eugene Peterson, Working the Angles, p. 32' },
+  quote2:{ t:'applying my mind to these thoughts in the morning and then spending the rest of the day, even in the midst of all my work, in the presence of God', by:'Brother Lawrence, The Practice of the Presence of God, p. 83' },
+  practice:'Practice one of Thompson\u2019s approaches to prayer, or pray for your enemies daily.',
+  sit:'What keeps me from praying more? Is practicing the presence of God prayer?' },
+
+{ id:'u7', gist:'Sabbath, vocation, and a tough mind with a tender heart.', date:'Nov 9', unit:'Unit 5', title:'Sabbath, seeking justice, suffering', w:'rose', sk:'scales',
+  idea:[
+    'Peterson: \u201cA \u2018day off\u2019 is a bastard Sabbath.\u201d Sabbath is a basic ministry practice that benefits the people I serve, not only me.',
+    'Taylor: an office makes me different from the people I serve, and a vocation, being God\u2019s person in the world, makes me the same. The Christian vocation may be above all a vocation to imagine what God sees.',
+    'King: seeking justice is costly. Combine the toughness of the serpent with the softness of the dove, a tough mind and a tender heart.'],
+  readings:['<b>Barbara Brown Taylor</b>, <i>The Preaching Life</i>, pp. 26\u201339', '<b>Eugene Peterson</b>, <i>Working the Angles</i>, pp. 44\u201353', '<b>Martin Luther King Jr.</b>, four selections, including the Letter from a Birmingham Jail'],
+  guest:null,
+  quote:{ t:'But I know, somehow, that only when it is dark enough, can you see the stars.', by:'Martin Luther King Jr., p. 392 (my quote of the day)' },
+  quote2:{ t:'The word itself means a call or summons, so that having a vocation means more than having a job.', by:'Barbara Brown Taylor, The Preaching Life, on vocation' },
+  practice:'Prompt: office or vocation, or Sabbath as a ministry practice, or why leading a community in seeking justice matters, and whether it means suffering.',
+  sit:'Am I in seminary to prepare for a vocation, an office, or both?' },
+
+{ id:'u8', gist:'Read for a presence: lectio divina and the Psalms.', date:'Nov 16', unit:'Unit 6.1', title:'Formation through biblical studies', w:'gold', sk:'book',
+  idea:[
+    'What is the goal of biblical study? A presence: \u201cIs there a presence in this text?\u201d Relational reading, like a love letter, next to functional reading, like a newspaper.',
+    'Exegesis can include what the early church practiced: memorizing, praying, singing, meditating, being convicted by the text and trying to live it. Lectio divina this week.',
+    'Why sing the Psalms? Athanasius: they express love with all our strength and unify mind, body and affections. The Psalms are performative: every emotion, all theology, music.'],
+  readings:['<b>Marjorie Thompson</b>, \u201cChewing the Bread of the Word,\u201d <i>Soul Feast</i>, pp. 19\u201331', '<b>Athanasius</b>, <i>Letter to Marcellinus</i>, pp. 97\u2013108, 114\u2013119'],
+  guest:'Guest: Danny Daley, New Testament',
+  quote:{ t:'in the Psalter, besides all these things, you learn about yourself. You find depicted in it all the movements of your soul, all its changes, its ups and downs, its failures and recoveries.', by:'Athanasius, p. 103 (my quote of the day)' },
+  quote2:{ t:'It is not so much we who read the Word as the Word who \u2018reads\u2019 us!', by:'Marjorie Thompson, pp. 22\u201323 (class slide)' },
+  practice:'Practice lectio divina and write a journal-style entry.',
+  sit:'Is there a presence in this text?' },
+
+{ id:'u9', gist:'Gratitude instead of griping.', date:'Nov 23', unit:'Unit 7', title:'Formation through gratitude', w:'peach', sk:'cup',
+  idea:[
+    'Thanksgiving break, so no class. The week asked for an essay on cultivating gratitude instead of griping during seminary: which habits, why it matters for the soul and for ministry, and what personal, family, ethnic and institutional factors make gratitude hard.'],
+  readings:['No reading. A prayer from Meister Eckhart opens the page.'],
+  guest:null,
+  quote:{ t:'If the only prayer you ever say is \u201cthank you,\u201d it will be enough.', by:'Meister Eckhart (syllabus)' },
+  practice:'Essay: how can you cultivate gratitude rather than griping during your years in seminary?',
+  sit:'How can I cultivate gratitude rather than griping during my years in seminary?' },
+
+{ id:'u10', gist:'Study as devotion: formation, not information.', date:'Nov 30', unit:'Unit 6.2', title:'Formation through theological studies', w:'blue', sk:'stars',
+  idea:[
+    'Before the Enlightenment, theology was spiritual guidance in a Christian way of life, meant to shape character and cure the soul. Calvin wrote the Institutes as training in godliness. Knowing about God is not the point, knowing God is.',
+    'Read for formation, not just information: quality over quantity, being shaped by the text rather than mastering it, a humble teachable heart, openness to mystery.',
+    'Practices: pray before studying, develop virtues, be inquisitive, study in community, beware debates that avoid formation, keep joy and levity, confess daily.'],
+  readings:['<b>Eugene Peterson</b>, \u201cThe Seminary as a Place of Spiritual Formation,\u201d pp. 54\u201360', '<b>Robert Wilken</b>, \u201cFinding God and Seeking God\u201d', '<b>Diogenes Allen</b>, \u201cChristian Doctrine and the Spiritual Life\u201d', '<b>Ellen Charry</b>, \u201cJohn Calvin\u201d'],
+  guest:null,
+  quote:{ t:'Seeing God, we realize that we lack wisdom, virtue, goodness, and righteousness, which rest in God alone.', by:'Ellen Charry, p. 215 (my quote of the day)' },
+  quote2:{ t:'You can get all A\u2019s and still flunk life.', by:'Walker Percy (class slide)' },
+  practice:'Prompt: how can our study of theology be devotional, faith seeking the living God in a way that changes us?',
+  sit:'Did I embody what I studied today?' },
+
+{ id:'u11', gist:'Reflect on a life with Augustine’s attention.', date:'Dec 7', unit:'Unit 8', title:'Formation through theological reflection', w:'green', sk:'pear',
+  idea:[
+    'Rylaarsdam on Augustine\u2019s Confessions: theological reflection is not autobiography, it is using life experience to reflect on God. Its marks: attentiveness, inquisitive faith, experience marinated in Scripture, conversation, formation.',
+    'The pear tree and the drunken beggar in Milan: a small event looked at with great attention becomes a reflection on sin and on joy.',
+    'Also the Daily Examen as theological reflection on one\u2019s day, spiritual direction, and \u201cHow Pastors Struggle\u201d discussed with a colleague in mind.'],
+  readings:['<b>David Rylaarsdam</b>, \u201cTheological Reflection in Augustine\u2019s Confessions\u201d', '<b>Augustine</b>, <i>Confessions</i>, book 1 or 8', '<b>Sue Monk Kidd</b>, <i>Firstlight</i>, pp. 95\u2013113', 'The Daily Examen'],
+  guest:'Guest: Wendy Fisher, spiritual director', note:'I missed this class.',
+  quote:{ t:'he is not the author of his own story; God is.', by:'David Rylaarsdam on Augustine, For God So Loved the World' },
+  quote2:{ t:'Augustine never has a sense of arrival.', by:'Rylaarsdam, same article' },
+  practice:'Use the Augustinian characteristics to write a theological reflection on one formative experience of your life. The Daily Examen.',
+  sit:'Which formative experience would I reflect on, with the attention Augustine gave a few stolen pears?' },
+
+{ id:'u12', gist:'A teachable teacher. Practices, not programs.', date:'Dec 14', unit:'Unit 9', title:'Life-long formation', w:'gold', sk:'road',
+  idea:[
+    'Calvin as a teachable teacher: docilitas, the willingness to keep learning. Nouwen\u2019s relationship with Bill shows what teachableness looks like in a life.',
+    'Peterson on the seminary student: overworked, no time to think, pray or imagine. His question for a lifetime: what kind of person do you want to be in 20 years?',
+    'Butler Bass: practice is not a program. A way of life, held with intention, over years.'],
+  readings:['<b>David Rylaarsdam</b>, \u201cA Teachable Teacher: Docilitas and the Vocation of John Calvin\u201d', '<b>Henri Nouwen</b>, <i>In the Name of Jesus</i>, pp. 11\u2013101', 'Peterson interview, \u201cDeveloping a \u2018lived theology\u2019 of the call\u201d', '<b>Diana Butler Bass</b>, \u201cIntentionality, Practice, and Vitality\u201d'],
+  guest:null,
+  quote:{ t:'programs don\u2019t make Christians. Practices do.', by:'Diana Butler Bass, \u201cIntentionality, Practice, and Vitality\u201d' },
+  quote2:{ t:'The students are overworked. They don\u2019t have time to think, pray, imagine, or even develop relationships.', by:'Eugene Peterson, \u201cDeveloping a \u2018lived theology\u2019 of the call\u201d' },
+  practice:'Describe teachableness and Nouwen with Bill, and ask whether you have a Bill. Then one page: what kind of person do you want to be in 20 years? A copy goes to a friend, to arrive in 10 years.',
+  sit:'Do I have a Bill in my life? What kind of person do I want to be in 20 years?' },
+
+{ id:'u13', gist:'A minimum rhythm, five steps from bed to desk.', date:'Dec 16', unit:'Rhythm of Life', title:'My Morning Rule', w:'peach', sk:'rule', rule:true,
+  idea:[
+    'The assignment: a realistic plan for living my faith, how I hope to be formed into the image of Christ for the sake of others. A first Rhythm is a minimum I do not want to drop below, not an ideal, and not a way to earn points with God.',
+    'My Rule starts the day. Five steps, in this order:'],
+  steps:[
+    ['Rise with prayer','Stand from the bed, lift my hands, say Eph. 5:14. The first word is God\u2019s.'],
+    ['Keep silence','Kneel by the bed for 10 minutes, phone untouched.'],
+    ['Remember death','Live today as if it were my last, in Christ, in repentance and the hope of the resurrection.'],
+    ['Scripture first at my desk','The desk cleared of tech the day before, the Bible where my hand falls.'],
+    ['Sanctify work','Pray for my students and colleagues on weekdays, my family on weekends.']],
+  readings:['Thompson, Peterson, Nouwen, Brother Lawrence, Vander Zee and Butler Bass carry most of the paper.'],
+  guest:null,
+  quote:{ t:'give God the best time of your day, not the dregs. It is hard to listen when you are tired.', by:'Marjorie Thompson, Soul Feast, p. 28' },
+  quote2:{ t:'Awake, O sleeper, and arise from the dead, and Christ will shine on you.', by:'Ephesians 5:14 (ESV), step 1 of the Rule' },
+  practice:'Write the Rhythm of Life paper, due Dec 16, with the help of a Formation Group, accountability partners, and/or a mentor.',
+  sit:'What is the minimum I do not want to drop below?' }
+];
+
+
+/* ===================================================================
+   MY RESPONSES: short verbatim excerpts from the papers written during the
+   course (the folder assignments/). Nothing here is paraphrased.
+   =================================================================== */
+const RESP = {
+ u1:{ title:'Personal Profile', ex:[
+   'I read to be shaped. There is always something in there that makes me rethink and redirect my life.',
+   'I intend to serve my students and colleagues at Calvin better, with the knowledge and formation the Seminary gives me.',
+   'I believe God can equip me to integrate my scholarship with His Word, and to be an agent of renewal in the world.'] },
+ u4:{ title:'Fasting from Screens', ex:[
+   'I live surrounded by screens, and when I don\u2019t have them on, I feel the backlash.',
+   'My awareness of these feelings is proof enough that I must keep practicing this discipline. I\u2019m aiming to disconnect every Saturday until lunchtime.',
+   'I have already started developing the habit of clearing my desk of all technology before going to bed, and putting my Bible on it, so every morning the first thing I see is the Bible instead of my inbox.'],
+   qod:'\u201cCall me crazy, but I imagine a world where we smile when we have low batteries. \u2019Cause that will mean we\u2019ll be one bar closer\u2026to humanity.\u201d (Prince Ea)' },
+ u6:{ title:'Practicing Centering Prayer', ex:[
+   'My word for this week has been \u201ctrust.\u201d',
+   'I have come to the conclusion that developing attention dedicated to God is a very countercultural practice.',
+   'Prayer is more than a practice to me. I aim to become a praying being, to the point that prayer is what I am made of.',
+   'I\u2019ve learned that prayer is only complete when action is part of it. Ora et labora. Pray and work.'],
+   qod:'\u201cBe slow to pray.\u201d (Eugene Peterson)' },
+ u7:{ title:'Seeking Justice', ex:[
+   'The real fight is against the forces of evil and requires a community that is centered in God\u2019s love and willing to pray for their enemies with the same intensity they pray for their children.',
+   'To seek justice with wisdom is to partake in the suffering of Jesus Christ.'],
+   qod:'\u201cBut I know, somehow, that only when it is dark enough, can you see the stars.\u201d (King, p. 392)' },
+ u8:{ title:'Lectio Divina', ex:[
+   'This week, God worked in my heart through verse 5: \u2018I lay down and slept; I woke again, for the Lord sustained me.\u2019',
+   'Athanasius reminded me of why I love the Psalms so much, and reenergized me to keep memorizing them.'],
+   qod:'\u201cin the Psalter, besides all these things, you learn about yourself\u2026\u201d (Athanasius, p. 103)' },
+ u10:{ title:'Study as Prayer', ex:[
+   'The greatest treasure of a seminarian is to seek God and get to know him at the same time. The greatest risk is to see these two things parting ways.',
+   'Prayer is better when our attention is better developed.',
+   'My job is to listen, and to listen in humbleness and attentiveness. May God help me.'],
+   qod:'\u201cSeeing God, we realize that we lack wisdom, virtue, goodness, and righteousness, which rest in God alone.\u201d (Charry, p. 215)' },
+ u11:{ title:'\u00c1gua Viva', ex:[
+   'It still bugs me that after we witness a miracle, we tend to start rationalizing and explaining how things happened.',
+   'Every time I look back on this event, I still don\u2019t know why God chose me to be part of it.',
+   'I get it, Lord. Help me be always poor in spirit, so that I boast only in you.'],
+   qod:'\u201cThe most significant gifts are often the ones most easily overlooked. Small, everyday blessings\u2026\u201d (Kidd, p. 113)' },
+ u12:{ title:'What kind of person do you want to be in 20 years?', ex:[
+   'It took me a long time to understand that life with God is slow, irregular, and hard, and that it is okay to feel lost from time to time.',
+   'I hope that in 20 years I can live with the assurance that a messy life is a meaningful life.',
+   'I want to be slower and less productive, but also more present for Amy and for my family.',
+   'I hope to be able to resist the temptation of proving my worth and to dedicate more of myself to showing others\u2019 worth.',
+   'I hope to walk with others as they navigate the new challenges of the ages to come and to be a teachable teacher, as John Calvin was.'] },
+ u13:{ title:'A Personal Rhythm of Life', ex:[
+   'It feels more like a gift than an obligation.',
+   'My prayer is that God may help me keep my rule of life for the years to come, and that I may become less, while Christ becomes more.'] }
+};
+
+const THREADS = [
+ { h:'Grace and effort', p:'Grace is not opposed to work, it is opposed to earning. The disciplines are things within my power that open me to what is not.', q:'Grace is not opposed to work, it\u2019s opposed to earning.', s:'Class slide', u:['u2','u6','u13'] },
+ { h:'Attention is prayer', p:'Weil, Peterson and Augustine all treat attention as the heart of prayer, of study, and of reflection on a life.', q:'Prayer is never the first word, it is always the second word.', s:'Peterson, Working the Angles, p. 32', u:['u6','u10','u11'] },
+ { h:'Hurry and silence', p:'Busyness is an escape. Jesus went to a solitary place at dawn, and the fast, the quiet and the Morning Rule all push against the hurry.', q:'A ministry of presence is important. So is a ministry of absence.', s:'Class slide, Mark 1 and Luke 5', u:['u4','u6','u13'] },
+ { h:'Formation, not information', p:'What shapes me is what I love and what I practice. Read to be read, study to know God, and mind the hidden curriculum.', q:'In the case of good books, the point is not to see how many of them you can get through, but rather how many can get through to you.', s:'Mortimer Adler (class slide)', u:['u2','u3','u10'] },
+ { h:'Community and accountability', p:'Bonhoeffer\u2019s four dangers, the church as the place I learn to live with people I am stuck with, and the people who will hold my Rule with me.', q:'The church is the place where we learn to live with people we are stuck with.', s:'Barbara Brown Taylor (class slide)', u:['u3','u7','u13'] },
+ { h:'Teachableness and humility', p:'Calvin\u2019s docilitas, Charry on reverence and humility, a student small as a mouse. The goal is to become less while Christ becomes more.', q:'Knowing about God is not the point; knowing God is.', s:'Class slide on Calvin', u:['u10','u12','u13'] },
+ { h:'Body and posture', p:'Prayer is embodied: kneeling, lifted hands, singing the Psalms with all my strength, singing with the whole person.', q:'the person who sings well puts his soul in tune', s:'Athanasius, p. 116 (class slide)', u:['u8','u13'] }
+];
+
+const PRACTICES = [
+ { h:'Confession', when:'Sep 28', what:'After reading Bonhoeffer, confess to a person you trust. Notice what he calls the breakthroughs of confessing to another human being.', mine:null, k:'confession' },
+ { h:'A 24-hour fast', when:'Oct 5', what:'Foster\u2019s chapter on fasting, with the video on fasting from technology.', mine:'I turned my phone off and put my laptop in my backpack for the full 24 hours.', k:'fast' },
+ { h:'A prayer practice', when:'Nov 2', what:'One of Thompson\u2019s approaches to prayer, or praying for your enemies each day.', mine:'My word for this week has been \u201ctrust.\u201d', k:'prayer' },
+ { h:'Lectio divina', when:'Nov 16', what:'Reading, meditation, prayer, contemplation, with a Psalm or another text.', mine:'God worked in my heart through verse 5: \u2018I lay down and slept; I woke again, for the Lord sustained me.\u2019', k:'lectio' },
+ { h:'The Daily Examen', when:'Dec 7', what:'Theological reflection on the day as prayer, from the Ignatian tradition.', mine:null, k:'examen' },
+ { h:'My Morning Rule', when:'Dec 16', what:'Five steps, from standing with lifted hands to praying for my students and colleagues at work.', mine:'It feels more like a gift than an obligation.', k:'rule' }
+];
+
+const QUESTIONS = [
+ ['What do you want?', 'James K. A. Smith, ch. 1'],
+ ['Is there a presence in this text?', 'Class slide, Biblical studies'],
+ ['Did I embody what I studied today?', 'Class slide, Theological studies'],
+ ['How can I creatively remember and celebrate my baptism identity?', 'Class slide, Unit 1'],
+ ['What kind of person do I want to be in 20 years?', 'Peterson, asked on Dec 14'],
+ ['Do I have a Bill in my life?', 'Dec 14 prompt, about Nouwen'],
+ ['What purposeful limits do I have for technology?', 'Class slide, Technology and the good life'],
+ ['What keeps me from praying more? Busy, proud, risk, insecurity, doubt, lack of desire?', 'Class slide, Prayer']
+];
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+const COLOR = { blue:'var(--blue)', gold:'var(--gold)', green:'var(--green)', lilac:'var(--lilac)', rose:'var(--rose)', peach:'var(--peach)', night:'var(--night)' };
+const byId = Object.fromEntries(U.map(u => [u.id, u]));
+const $ = s => document.querySelector(s);
+
+// contents
+$('#toc').innerHTML = U.map(u => `<li><a href="#${u.id}" style="--w:${COLOR[u.w]}"><span class="dot"></span><span class="d">${u.date}</span><span class="t"><b>${u.title}</b><em>${u.gist}</em>${RESP[u.id] ? `<i>My response: ${RESP[u.id].title}</i>` : ''}</span></a></li>`).join('');
+// sticky bar: jump to any class, any section
+$('#nav').innerHTML = U.map(u => `<a href="#${u.id}" style="--w:${COLOR[u.w]}">${u.date}</a>`).join('') + '<a href="#threads">Threads</a><a href="#practices">Practices</a><a href="#questions">Questions</a>';
+
+// spreads
+$('#spreads').innerHTML = U.map(u => {
+  const c = COLOR[u.w];
+  const q = (x) => x ? `<blockquote class="quote" style="margin-left:0">\u201c${x.t}\u201d<cite>${x.by}</cite></blockquote>` : '';
+  const steps = u.steps ? `<div class="rule">${u.steps.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>` : '';
+  const R = RESP[u.id];
+  // my own words, as a note pasted on the page; omitted when nothing was written that week
+  const resp = R ? `<div class="resp"><span class="label">In my words: ${R.title}</span>${R.ex.map(t => `<p>\u201c${t}\u201d</p>`).join('')}${R.qod ? `<p class="qod"><b>Quote of the day.</b> ${R.qod}</p>` : ''}</div>` : '';
+  return `
+<section class="sheet spread" id="${u.id}" style="--w:${c}" aria-labelledby="h-${u.id}">
+  <div class="top"><span class="date">${u.date}</span><h2 id="h-${u.id}">${u.title}</h2><span class="unit">${u.unit}</span></div>
+  ${u.guest ? `<div class="chips"><span class="chip">${u.guest}</span>${u.note ? `<span class="chip">${u.note}</span>` : ''}</div>` : ''}
+  <div class="body">
+    <div class="skwrap">${SKETCH[u.sk](c)}</div>
+    <div class="idea">
+      <span class="label">The idea</span>
+      ${u.idea.map(p => `<p>${p}</p>`).join('')}
+      ${steps}
+      <span class="label">In the readings</span>
+      <ul class="readings">${u.readings.map(r => `<li>${r}</li>`).join('')}</ul>
+      ${q(u.quote)}${q(u.quote2)}
+    </div>
+  </div>
+  <div class="strip">
+    <div><span class="label">The practice</span><p>${u.practice}</p></div>
+    <div class="sit"><span class="label">Sit with this</span><p>${u.sit}</p></div>
+  </div>
+  ${resp}
+</section>`;
+}).join('');
+
+// threads
+$('#thread-list').innerHTML = THREADS.map(t => `
+  <div class="thread"><h3>${t.h}</h3><p>${t.p}</p><div class="q">\u201c${t.q}\u201d</div><p style="color:var(--ink-soft);font-size:.8rem;margin-top:-4px">${t.s}</p>
+  <div class="chips">${t.u.map(id => `<a class="chip" href="#${id}">${byId[id].date} ${byId[id].title.split(' ').slice(0,3).join(' ')}</a>`).join('')}</div></div>`).join('');
+
+// practices
+$('#ledger').innerHTML = PRACTICES.map(p => `
+  <div class="prac"><div><h3>${p.h}</h3><span class="when">${p.when}</span></div>
+  <div><p>${p.what}</p>${p.mine ? `<div class="mine"><p>\u201c${p.mine}\u201d</p></div>` : ''}</div></div>`).join('');
+
+// questions
+$('#q-list').innerHTML = QUESTIONS.map(q => `<div>${q[0]}<small>${q[1]}</small></div>`).join('');
+
+// cover trail: 13 stones along a winding path (decorative)
+(function trail() {
+  const s = Sk(5, 'var(--gold)');
+  const pts = [];
+  for (let i = 0; i <= 12; i++) pts.push([30 + i * 30, 150 + Math.sin(i * .75) * 70]);
+  s.path(pts, { w: 2.6, wob: 2 });
+  U.forEach((u, i) => { const [x, y] = pts[i]; s.ell(x, y, 8, 8, { w: 1.8 }); });
+  $('#trail').innerHTML = s.svg().replace(/^<svg[^>]*>/, '').replace('</svg>', '');
+})();
+
+</script>
+</body>
+</html>
