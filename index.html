@@ -105,7 +105,8 @@ a { color: inherit; }
 
 /* ----- contents ----------------------------------------------------- */
 .toc { --w: var(--blue); }
-.toc h2 { font-size: 2.4rem; margin-bottom: 14px; }
+.toc h2 { font-size: 2.4rem; margin-bottom: 6px; }
+.toc .note { margin: 0 0 16px; color: var(--ink-soft); font-size: .88rem; }
 /* newspaper columns: the dates run top to bottom in the left column, then continue at the top of the right one */
 .toc ol { list-style: none; margin: 0; padding: 0; columns: 2 300px; column-gap: 28px; }
 .toc li { break-inside: avoid; margin-bottom: 8px; }
@@ -279,6 +280,7 @@ a { color: inherit; }
 <!-- ================= CONTENTS ================= -->
 <section class="sheet toc" aria-labelledby="toc-title">
   <h2 id="toc-title">The twelve Mondays, and the Rhythm</h2>
+  <p class="note">A note on the order: the pages follow the syllabus, not necessarily the flow of the classes.</p>
   <ol id="toc"></ol>
 </section>
 
