@@ -61,7 +61,7 @@ a { color: inherit; }
 /* ----- sheet -------------------------------------------------------- */
 .sheet {
   position: relative; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px;
-  padding: 30px 32px 28px; overflow: hidden; scroll-margin-top: 16px;
+  padding: 30px 32px 28px; overflow: hidden; scroll-margin-top: 84px;
   box-shadow: 0 1px 0 var(--line), 0 14px 30px -22px rgba(30, 24, 10, .45);
 }
 .sheet::before {  /* the watercolor: two soft pools in the spread's own color */
@@ -76,8 +76,9 @@ a { color: inherit; }
 .sheet::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 28px; pointer-events: none;
   background: linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent), transparent); }
 .sheet > * { position: relative; }
-.nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; overflow-x: auto; padding: 8px 4px; margin: -8px -4px 0; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); scrollbar-width: thin; }
-.nav a { flex: none; font-family: var(--pen); font-size: 1.3rem; line-height: 1; text-decoration: none; padding: 3px 12px 4px; border: 1.5px solid var(--ink); border-radius: 999px 900px 999px 920px; background: color-mix(in srgb, var(--w, var(--sheet)) 45%, var(--sheet)); }
+/* the bar wraps onto a second row instead of scrolling sideways; on phones it stays in the flow so it never covers the page */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 4px; margin: -8px -4px 0; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); }
+.nav a { flex: none; font-family: var(--pen); font-size: 1.2rem; line-height: 1; text-decoration: none; padding: 3px 10px 4px; border: 1.5px solid var(--ink); border-radius: 999px 900px 999px 920px; background: color-mix(in srgb, var(--w, var(--sheet)) 45%, var(--sheet)); }
 .nav a:hover { background: color-mix(in srgb, var(--w, var(--sheet)) 80%, var(--sheet)); }
 .skwrap { position: sticky; top: 64px;  /* the drawing stays beside the text while the notes scroll */ padding: 8px 4px 0; transform: rotate(-1.4deg); }
 .skwrap::before { content: ""; position: absolute; left: 50%; top: -6px; width: 84px; height: 22px; transform: translateX(-50%) rotate(2deg); background: color-mix(in srgb, var(--gold) 60%, transparent); opacity: .75; box-shadow: 0 1px 0 rgba(0,0,0,.08); z-index: 1; }
@@ -166,7 +167,7 @@ a { color: inherit; }
 .prac .when { font-size: .8rem; color: var(--ink-soft); letter-spacing: .04em; display: block; margin-top: 3px; }
 .prac p { margin: 0 0 6px; font-size: .96rem; }
 .prac .mine p { font-size: 1.45rem; }
-.qs { counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; }
+.qs { counter-reset: q; display: block; max-width: 760px; }
 .qs div { font-family: var(--pen); font-size: 1.75rem; line-height: 1.05; padding: 10px 0 10px 40px; border-bottom: 1px dashed var(--line); position: relative; counter-increment: q; }
 .qs div::before { content: counter(q); position: absolute; left: 0; top: 8px; width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%; text-align: center; font-size: 1.3rem; line-height: 27px; }
 .qs small { display: block; font: 400 .76rem/1.3 var(--body); color: var(--ink-soft); margin-top: 4px; }
@@ -177,7 +178,12 @@ a { color: inherit; }
 .rule span { font-size: .9rem; color: var(--ink-soft); display: block; margin-top: 4px; }
 .foot { text-align: center; color: var(--ink-soft); font-size: .85rem; padding-top: 6px; }
 
+/* back to top: always available once you have scrolled a little */
+.totop { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink); font-family: var(--pen); font-size: 1.9rem; line-height: 1; display: grid; place-items: center; text-decoration: none; box-shadow: 0 6px 14px -6px rgba(30,24,10,.5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.totop.show { opacity: 1; pointer-events: auto; }
 @media (max-width: 760px) {
+  .nav { position: static; margin: 0; background: transparent; backdrop-filter: none; }
+  .sheet { scroll-margin-top: 16px; }
   .sheet { padding: 22px 16px 22px 26px; }
   .body { grid-template-columns: 1fr; }
   .sk { max-width: 300px; margin: 0 auto; }
@@ -196,7 +202,7 @@ a { color: inherit; }
   :root { --wash-alpha: 46%; }
   html, body { background: #fff; font-size: 15px; line-height: 1.45; }
   main { max-width: none; padding: 0; gap: 0; display: block; }
-  .nav, .foot { display: none; }
+  .nav, .foot, .totop { display: none; }
   .sheet { width: 11in; height: 8.5in; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
            break-after: page; padding: .42in .5in .3in .6in; display: flex; flex-direction: column; }
   .sheet::after { width: 22px; }
@@ -260,13 +266,14 @@ a { color: inherit; }
 <body>
 <main id="top">
 <nav class="nav" id="nav" aria-label="Jump to a class"></nav>
+<a class="totop" id="totop" href="#top" aria-label="Back to the top">&uarr;</a>
 
 <!-- ================= COVER ================= -->
 <section class="sheet cover" aria-labelledby="cover-title">
   <svg class="trail sk" id="trail" viewBox="0 0 420 300" aria-hidden="true"></svg>
   <div class="kicker">CTS 5710 &middot; Fall 2026 &middot; Prof. David Rylaarsdam &middot; Mondays 1:30</div>
   <h1 id="cover-title">Cornerstone: Person</h1>
-  <div class="sub">A sketchbook of the semester: the ideas, the readings, the practices, and what I wrote.</div>
+  <div class="sub">A sketchbook of the semester, with the ideas, readings and practices, and what I wrote.</div>
   <div class="kicker" style="margin-top:10px">Words written by me. Quotes of the day selected by me. Eric Araújo.</div>
   <div class="goals">
     <div class="goal"><b>Context</b><span>How my history, beliefs and behavior shape my ability to love God and others.</span></div>
@@ -283,7 +290,7 @@ a { color: inherit; }
 <!-- ================= CONTENTS ================= -->
 <section class="sheet toc" aria-labelledby="toc-title">
   <h2 id="toc-title">The twelve Mondays, and the Rhythm</h2>
-  <p class="note">A note on the order: the pages follow the syllabus, not necessarily the flow of the classes.</p>
+  <p class="note">The pages follow the order of the syllabus, which is not always the order the classes flowed.</p>
   <ol id="toc"></ol>
 </section>
 
@@ -293,25 +300,25 @@ a { color: inherit; }
 <!-- ================= THREADS ================= -->
 <section class="sheet sec" id="threads" style="--w: var(--lilac)" aria-labelledby="thr-title">
   <h2 id="thr-title">Threads that ran through the term</h2>
-  <p class="lede">The same few ideas kept coming back in different clothes. Each thread lists where it showed up.</p>
+  <p class="lede">A few ideas kept coming back during the term. Each thread below lists the classes where it appeared.</p>
   <div class="threads" id="thread-list"></div>
 </section>
 
 <!-- ================= PRACTICES ================= -->
 <section class="sheet sec" id="practices" style="--w: var(--green)" aria-labelledby="prac-title">
   <h2 id="prac-title">Practices, one by one</h2>
-  <p class="lede">Six practices were assigned. Where I wrote about one, my own words are here.</p>
+  <p class="lede">The course assigned six practices. My own words appear under the ones I wrote about.</p>
   <div class="ledger" id="ledger"></div>
 </section>
 
 <!-- ================= QUESTIONS ================= -->
 <section class="sheet sec" id="questions" style="--w: var(--rose)" aria-labelledby="q-title">
   <h2 id="q-title">Questions to sit with</h2>
-  <p class="lede">All of these came from the course: the slides, the syllabus, or the readings. Read one slowly.</p>
+  <p class="lede">These questions come from the slides, the syllabus and the readings.</p>
   <div class="qs" id="q-list"></div>
 </section>
 
-<p class="foot">Made from the syllabus, the class slides, the readings and my own responses.</p>
+<p class="foot">Made from the syllabus, the class slides, the readings and my own responses. I used Claude to build the website and its design, and to help me structure the page.</p>
 </main>
 
 <script>
@@ -517,9 +524,7 @@ const SKETCH = {
    =================================================================== */
 const U = [
 { id:'u1', gist:'The gospel of LIFE, and baptism as identity.', date:'Sep 14', unit:'Unit 1', title:'Integrated formation for ministry', w:'blue', sk:'baptism',
-  idea:[
-    'Theological education is formation for ministry. The first question was what the gospel is, and four "mis-leading gospels" were named: the social club, liberation, God blessing moral people, and forgiveness of sins alone.',
-    'The gospel of LIFE runs from creation to new creation. Baptism preaches it: I belong to Christ in his death and resurrection, I belong to a new community, I am given the Spirit, I am forgiven, I am born again.'],
+  idea:["Theological education here is meant to form people for ministry, so the first question was what the gospel is. The class named four misleading gospels. These were the social club, liberation, God blessing moral people, and forgiveness of sins alone.", "The gospel of LIFE runs from creation to new creation, and baptism preaches it. In baptism I belong to Christ in his death and resurrection, I join a new community, I receive the Spirit, I am forgiven, and I am born again."],
   readings:['No readings. Personal Profile posted on Canvas by Sep 16, classmates\u2019 profiles read by Sep 19.'],
   guest:null,
   quote:{ t:'The glory of God is the living, thriving human being.', by:'Irenaeus (class slide)' },
@@ -527,21 +532,16 @@ const U = [
   sit:'How can we creatively remember and celebrate our baptism identity?' },
 
 { id:'u2', gist:'Justification declares holy, sanctification makes holy. Grace opposes earning, not effort.', date:'Sep 21', unit:'Unit 2', title:'Formation through dying and rising', w:'green', sk:'sprout',
-  idea:[
-    'Justification is God declaring us holy: minus sin, plus righteousness. Sanctification is God making us holy: minus dying, plus rising.',
-    'Grace is not opposed to work. It is opposed to earning. We will not be saved through good works, but we will not be saved apart from them.',
-    'Formation: being transformed to the image of Christ by the Holy Spirit, through training, so that we can more fully love and serve God and our neighbor (2 Cor. 3:18; Gal. 4:19).'],
+  idea:["Justification is God declaring us holy (minus sin, plus righteousness). Sanctification is God making us holy (minus dying, plus rising).", "The slides put it this way: “Grace is not opposed to work, it’s opposed to earning.” They add that we won’t be saved through good works, but we won’t be saved apart from good works.", "Formation was defined as being transformed to the image of Christ by the Holy Spirit, through training, so that we can more fully love and serve God and our neighbor (2 Cor. 3:18 and Gal. 4:19)."],
   readings:['<b>James K. A. Smith</b>, <i>You Are What You Love</i>, ch. 1', '<b>Dallas Willard</b>, \u201cSpiritual Formation as a Part of Salvation\u201d', '<b>Eugene Peterson</b>, \u201cOn Pentecostals, Poets, and Professors\u201d'],
   guest:null,
   quote:{ t:'What do you want? That\u2019s the question. It is the first, last, and most fundamental question of Christian discipleship.', by:'James K. A. Smith, You Are What You Love, ch. 1' },
   quote2:{ t:'Discipline in the spiritual life is doing something in our power that enables us to do what we cannot do by direct effort', by:'Dallas Willard, \u201cSpiritual Formation as a Part of Salvation\u201d' },
-  practice:'Prompt: explain to 8th graders why grace is not opposed to working zealously for sanctification, or say what Peterson thinks seminary should be like.',
+  practice:'Explain to 8th graders why grace is not opposed to working zealously for sanctification, or say what Peterson thinks seminary should be like.',
   sit:'Is grace opposed to discipline?' },
 
 { id:'u3', gist:'Community is mediated by Christ. Mind the hidden curriculum.', date:'Sep 28', unit:'Unit 3', title:'Formation through communal life', w:'lilac', sk:'wheel',
-  idea:[
-    'Bonhoeffer named four dangers to Christian community: loving my dream of community more than the community itself; wanting immediate relationships instead of ones mediated by Jesus; excluding Christ by excluding the weak; and having fellowship as devout believers but not as sinners.',
-    'Ortberg\u2019s hidden curriculum: what a community teaches without meaning to, through who gets noticed, who gets ignored, and how problems are met.'],
+  idea:["Bonhoeffer named four dangers to Christian community. The first is loving my dream of community more than the community itself. The second is wanting immediate relationships when Jesus is meant to stand between us. The third is excluding Christ by excluding the weak. The fourth is having fellowship as devout believers but not as sinners.", "Ortberg’s hidden curriculum is what a community teaches without meaning to, through who gets noticed, who gets ignored, and how problems are met."],
   readings:['<b>Dietrich Bonhoeffer</b>, <i>Life Together</i>, pp. 21\u201357, 66\u201389, 110\u2013122', '<b>John Ortberg</b>, \u201cYour Hidden Curriculum,\u201d <i>Leadership</i> (2009)'],
   guest:null,
   quote:{ t:'If there is a contradiction between what\u2019s taught by the formal curriculum and what\u2019s taught by the hidden curriculum, people always believe the hidden curriculum. Always.', by:'John Ortberg, \u201cYour Hidden Curriculum\u201d' },
@@ -550,10 +550,7 @@ const U = [
   sit:'What is the hidden curriculum in my family, my congregation, and at Calvin Seminary?' },
 
 { id:'u4', gist:'A ministry of absence feeds a ministry of presence.', date:'Oct 5', unit:'Unit 4.1', title:'Silence, solitude and fasting', w:'peach', sk:'dawn',
-  idea:[
-    'Jesus answered the tyranny of the urgent by rising very early and going to a solitary place (Mark 1:35\u201339). A ministry of presence needs a ministry of absence.',
-    'Why do we avoid silence? Hurry culture, how we look when we are busy, fear of God, fear of our own nakedness and brokenness.',
-    'Fasting from technology: all technology forms us, so limits should be chosen on purpose.'],
+  idea:["Jesus answered the tyranny of the urgent by rising early and going to a solitary place (Mark 1:35-39). A ministry of presence needs a ministry of absence.", "The class asked why we avoid silence. The reasons given were hurry culture, how we look when we are busy, fear of God, and fear of our own nakedness and brokenness.", "On fasting from technology, the slides said that all technology forms us, so we should choose our limits on purpose."],
   readings:['<b>Kathleen Norris</b>, <i>Amazing Grace</i>, pp. 16\u201317', '<b>Henri Nouwen</b>, <i>The Way of the Heart</i>, solitude (or Sue Monk Kidd, <i>Firstlight</i>)', '<b>Len Vander Zee</b>, \u201cRetreating into Real Life,\u201d <i>The Banner</i> (1999)', '<b>Richard Foster</b>, <i>Celebration of Discipline</i>, ch. 4 on fasting'],
   guest:null,
   quote:{ t:'Solitude is the furnace of transformation.', by:'Henri Nouwen, The Way of the Heart, p. 25' },
@@ -562,22 +559,16 @@ const U = [
   sit:'Why do I avoid silence and solitude?' },
 
 { id:'u5', gist:'Desire, simplicity, and limits chosen on purpose.', date:'Oct 26', unit:'Unit 4.2', title:'Chastity, simplicity and generosity', w:'gold', sk:'hands',
-  idea:[
-    'DeYoung: lust reduces desire. It makes pleasure all about me, a self-gratification project, and it is a problem of the heart before it is a problem of the body.',
-    'Technology and the good life: we are limited by nature and limited by calling. Limits should be purposeful, discerned in community, and kept with discipline.',
-    'Foster and Mother Teresa give concrete practices of simplicity and giving. This week also started the prayer practice for the next one.'],
+  idea:["DeYoung says lust makes sexual pleasure all about me, a self-gratification project.", "The slide on technology and the good life said we are limited by nature and by calling, and that limits should be purposeful and discerned in community.", "Foster and Mother Teresa give practical ideas for simplicity and giving. This week also began the prayer practice for the next class."],
   readings:['<b>Rebecca Konyndyk DeYoung</b>, <i>Glittering Vices</i>, pp. 159\u2013179', '<b>Mother Teresa</b>, <i>No Greater Love</i>, pp. 38\u201349', '<b>Richard Foster</b>, <i>Celebration of Discipline</i>, pp. 79\u201395 (simplicity)'],
   guest:null,
   quote:{ t:'Lust makes sexual pleasure all about me. It is a self-gratification project.', by:'Rebecca Konyndyk DeYoung, Glittering Vices, ch. on chastity' },
   quote2:{ t:'We are limited by nature. We are also limited by calling.', by:'Class slide, Technology and the good life' },
-  practice:'Begin a prayer practice a week ahead of the Nov 2 response: one of Thompson\u2019s approaches, or praying for your enemies.',
+  practice:'Begin a prayer practice a week before the Nov 2 response, either one of Thompson\u2019s approaches or praying for your enemies.',
   sit:'What purposeful limits do I have for phones, the internet, TV, and texting?' },
 
 { id:'u6', gist:'Prayer is communion and conversation, always the second word.', date:'Nov 2', unit:'Unit 4.3', title:'Prayer and dark nights of the soul', w:'night', sk:'night',
-  idea:[
-    'Prayer is communion and conversation. Communion: silence, the Jesus Prayer, breath prayer, centering prayer, practicing the presence, the Examen. Conversation: listening to Scripture, creation, one another, and circumstances, then speaking.',
-    'What keeps us from praying: busy, proud, risk, insecurity, doubt, lack of desire, misperceptions. The same reasons keep us from silence.',
-    'Dark nights: Jesus is baptized, hears \u201cYou are my Son,\u201d and the Spirit sends him at once into the wilderness (Mark 1).'],
+  idea:["Prayer is communion and conversation. Communion includes silence, the Jesus Prayer, breath prayer, centering prayer, practicing the presence, and the Examen. Conversation means listening to Scripture, creation, one another, and circumstances, and then speaking.", "The slides asked what keeps us from praying. The list was busy, proud, risk, insecurity, doubt, lack of desire, and misperceptions, and the same reasons keep us from silence.", "On dark nights, Jesus is baptized, hears “You are my Son,” and is sent by the Spirit at once into the wilderness (Mark 1)."],
   readings:['<b>Eugene Peterson</b>, \u201cPraying by the Book,\u201d <i>Working the Angles</i>, pp. 30\u201343', '<b>Marjorie Thompson</b>, <i>Soul Feast</i>, pp. 33\u201355', '<b>Brother Lawrence</b>, <i>The Practice of the Presence of God</i>, pp. 81\u201387'],
   guest:null,
   quote:{ t:'prayer is never the first word, it is always the second word.', by:'Eugene Peterson, Working the Angles, p. 32' },
@@ -586,22 +577,16 @@ const U = [
   sit:'What keeps me from praying more? Is practicing the presence of God prayer?' },
 
 { id:'u7', gist:'Sabbath, vocation, and a tough mind with a tender heart.', date:'Nov 9', unit:'Unit 5', title:'Sabbath, seeking justice, suffering', w:'rose', sk:'scales',
-  idea:[
-    'Peterson: \u201cA \u2018day off\u2019 is a bastard Sabbath.\u201d Sabbath is a basic ministry practice that benefits the people I serve, not only me.',
-    'Taylor: an office makes me different from the people I serve, and a vocation, being God\u2019s person in the world, makes me the same. The Christian vocation may be above all a vocation to imagine what God sees.',
-    'King: seeking justice is costly. Combine the toughness of the serpent with the softness of the dove, a tough mind and a tender heart.'],
+  idea:["Peterson wrote that a “day off” is a bastard Sabbath. Sabbath is a basic ministry practice, and it benefits the people I serve as well as me.", "Taylor says an office makes me different from the people I serve, while a vocation, being God’s person in the world, makes me the same. She suggests the Christian vocation may be above all a vocation to imagine what God sees.", "King says seeking justice is costly, and he asks for the toughness of the serpent with the softness of the dove, a tough mind and a tender heart."],
   readings:['<b>Barbara Brown Taylor</b>, <i>The Preaching Life</i>, pp. 26\u201339', '<b>Eugene Peterson</b>, <i>Working the Angles</i>, pp. 44\u201353', '<b>Martin Luther King Jr.</b>, four selections, including the Letter from a Birmingham Jail'],
   guest:null,
   quote:{ t:'But I know, somehow, that only when it is dark enough, can you see the stars.', by:'Martin Luther King Jr., p. 392 (my quote of the day)' },
   quote2:{ t:'The word itself means a call or summons, so that having a vocation means more than having a job.', by:'Barbara Brown Taylor, The Preaching Life, on vocation' },
-  practice:'Prompt: office or vocation, or Sabbath as a ministry practice, or why leading a community in seeking justice matters, and whether it means suffering.',
+  practice:'Choose one. Say whether I am in seminary for a vocation, an office, or both. Say why Sabbath is a basic ministry practice. Or say why leading a community in seeking justice matters and whether it means suffering.',
   sit:'Am I in seminary to prepare for a vocation, an office, or both?' },
 
-{ id:'u8', gist:'Read for a presence: lectio divina and the Psalms.', date:'Nov 16', unit:'Unit 6.1', title:'Formation through biblical studies', w:'gold', sk:'book',
-  idea:[
-    'What is the goal of biblical study? A presence: \u201cIs there a presence in this text?\u201d Relational reading, like a love letter, next to functional reading, like a newspaper.',
-    'Exegesis can include what the early church practiced: memorizing, praying, singing, meditating, being convicted by the text and trying to live it. Lectio divina this week.',
-    'Why sing the Psalms? Athanasius: they express love with all our strength and unify mind, body and affections. The Psalms are performative: every emotion, all theology, music.'],
+{ id:'u8', gist:'Reading for a presence, with lectio divina and the Psalms.', date:'Nov 16', unit:'Unit 6.1', title:'Formation through biblical studies', w:'gold', sk:'book',
+  idea:["The goal of biblical study is a presence, and the slide asks, “Is there a presence in this text?” It set relational reading, like a love letter, beside functional reading, like a newspaper.", "Exegesis can include what the early church practiced, such as memorizing, praying, singing, meditating, and being convicted by the text and trying to live it. This week the practice was lectio divina.", "Athanasius says we sing the Psalms because they express love with all our strength and unify mind, body and affections. They speak to every emotion and to all of theology, and they come with music."],
   readings:['<b>Marjorie Thompson</b>, \u201cChewing the Bread of the Word,\u201d <i>Soul Feast</i>, pp. 19\u201331', '<b>Athanasius</b>, <i>Letter to Marcellinus</i>, pp. 97\u2013108, 114\u2013119'],
   guest:'Guest: Danny Daley, New Testament',
   quote:{ t:'in the Psalter, besides all these things, you learn about yourself. You find depicted in it all the movements of your soul, all its changes, its ups and downs, its failures and recoveries.', by:'Athanasius, p. 103 (my quote of the day)' },
@@ -610,31 +595,24 @@ const U = [
   sit:'Is there a presence in this text?' },
 
 { id:'u9', gist:'Gratitude instead of griping.', date:'Nov 23', unit:'Unit 7', title:'Formation through gratitude', w:'peach', sk:'cup',
-  idea:[
-    'Thanksgiving break, so no class. The week asked for an essay on cultivating gratitude instead of griping during seminary: which habits, why it matters for the soul and for ministry, and what personal, family, ethnic and institutional factors make gratitude hard.'],
-  readings:['No reading. A prayer from Meister Eckhart opens the page.'],
+  idea:["No class met in Thanksgiving week. The syllabus offered it as a chance to write one of the eight responses, an essay on cultivating gratitude instead of griping during seminary. It asked which habits help, why gratitude matters for the soul and for ministry, and what personal, family, ethnic and institutional factors make it hard."],
+  readings:['No reading. The syllabus opens the week with a line from Meister Eckhart.'],
   guest:null,
   quote:{ t:'If the only prayer you ever say is \u201cthank you,\u201d it will be enough.', by:'Meister Eckhart (syllabus)' },
-  practice:'Essay: how can you cultivate gratitude rather than griping during your years in seminary?',
+  practice:'Write a two-page essay on how to cultivate gratitude rather than griping during seminary.',
   sit:'How can I cultivate gratitude rather than griping during my years in seminary?' },
 
-{ id:'u10', gist:'Study as devotion: formation, not information.', date:'Nov 30', unit:'Unit 6.2', title:'Formation through theological studies', w:'blue', sk:'stars',
-  idea:[
-    'Before the Enlightenment, theology was spiritual guidance in a Christian way of life, meant to shape character and cure the soul. Calvin wrote the Institutes as training in godliness. Knowing about God is not the point, knowing God is.',
-    'Read for formation, not just information: quality over quantity, being shaped by the text rather than mastering it, a humble teachable heart, openness to mystery.',
-    'Practices: pray before studying, develop virtues, be inquisitive, study in community, beware debates that avoid formation, keep joy and levity, confess daily.'],
+{ id:'u10', gist:'Study as devotion, for formation and not only information.', date:'Nov 30', unit:'Unit 6.2', title:'Formation through theological studies', w:'blue', sk:'stars',
+  idea:["Before the Enlightenment, theology was spiritual guidance in a Christian way of life, meant to shape character and cure the soul. Calvin wrote the Institutes as training in godliness, and for him knowing about God was not the point. Knowing God was.", "The slides ask us to read for formation and not only for information. That means quality over quantity, being shaped by the text instead of mastering it, a humble and teachable heart, and openness to mystery.", "The practices listed were to pray before studying, develop virtues, be inquisitive, study in community, beware of debates that avoid formation, keep joy and levity, and confess daily."],
   readings:['<b>Eugene Peterson</b>, \u201cThe Seminary as a Place of Spiritual Formation,\u201d pp. 54\u201360', '<b>Robert Wilken</b>, \u201cFinding God and Seeking God\u201d', '<b>Diogenes Allen</b>, \u201cChristian Doctrine and the Spiritual Life\u201d', '<b>Ellen Charry</b>, \u201cJohn Calvin\u201d'],
   guest:null,
   quote:{ t:'Seeing God, we realize that we lack wisdom, virtue, goodness, and righteousness, which rest in God alone.', by:'Ellen Charry, p. 215 (my quote of the day)' },
   quote2:{ t:'You can get all A\u2019s and still flunk life.', by:'Walker Percy (class slide)' },
-  practice:'Prompt: how can our study of theology be devotional, faith seeking the living God in a way that changes us?',
+  practice:'Say how the study of theology can be devotional, faith seeking the living God in a way that changes us.',
   sit:'Did I embody what I studied today?' },
 
 { id:'u11', gist:'Reflect on a life with Augustine’s attention.', date:'Dec 7', unit:'Unit 8', title:'Formation through theological reflection', w:'green', sk:'pear',
-  idea:[
-    'Rylaarsdam on Augustine\u2019s Confessions: theological reflection is not autobiography, it is using life experience to reflect on God. Its marks: attentiveness, inquisitive faith, experience marinated in Scripture, conversation, formation.',
-    'The pear tree and the drunken beggar in Milan: a small event looked at with great attention becomes a reflection on sin and on joy.',
-    'Also the Daily Examen as theological reflection on one\u2019s day, spiritual direction, and \u201cHow Pastors Struggle\u201d discussed with a colleague in mind.'],
+  idea:["Rylaarsdam reads Augustine’s Confessions as theological reflection, which is not autobiography but using life experience to reflect on God. The marks he names include attentiveness, inquisitive faith, experience marinated in Scripture, conversation, and formation.", "The pear tree and the drunken beggar in Milan show a small event, looked at with great attention, becoming a reflection on sin and on joy.", "The class also looked at the Daily Examen as theological reflection on one’s day, and at “How Pastors Struggle,” asking how to help a pastor colleague reflect on a struggle."],
   readings:['<b>David Rylaarsdam</b>, \u201cTheological Reflection in Augustine\u2019s Confessions\u201d', '<b>Augustine</b>, <i>Confessions</i>, book 1 or 8', '<b>Sue Monk Kidd</b>, <i>Firstlight</i>, pp. 95\u2013113', 'The Daily Examen'],
   guest:'Guest: Wendy Fisher, spiritual director', note:'I missed this class.',
   quote:{ t:'he is not the author of his own story; God is.', by:'David Rylaarsdam on Augustine, For God So Loved the World' },
@@ -643,28 +621,23 @@ const U = [
   sit:'Which formative experience would I reflect on, with the attention Augustine gave a few stolen pears?' },
 
 { id:'u12', gist:'A teachable teacher. Practices, not programs.', date:'Dec 14', unit:'Unit 9', title:'Life-long formation', w:'gold', sk:'road',
-  idea:[
-    'Calvin as a teachable teacher: docilitas, the willingness to keep learning. Nouwen\u2019s relationship with Bill shows what teachableness looks like in a life.',
-    'Peterson on the seminary student: overworked, no time to think, pray or imagine. His question for a lifetime: what kind of person do you want to be in 20 years?',
-    'Butler Bass: practice is not a program. A way of life, held with intention, over years.'],
+  idea:["Calvin was a teachable teacher, and Rylaarsdam uses the word docilitas for his willingness to keep learning. Nouwen’s relationship with Bill shows what teachableness looks like in a life.", "The Peterson interview supplied the question for the last page of the course, what kind of person you want to be in 20 years.", "Butler Bass says practice is not a program but a way of life lived with intention."],
   readings:['<b>David Rylaarsdam</b>, \u201cA Teachable Teacher: Docilitas and the Vocation of John Calvin\u201d', '<b>Henri Nouwen</b>, <i>In the Name of Jesus</i>, pp. 11\u2013101', 'Peterson interview, \u201cDeveloping a \u2018lived theology\u2019 of the call\u201d', '<b>Diana Butler Bass</b>, \u201cIntentionality, Practice, and Vitality\u201d'],
   guest:null,
   quote:{ t:'programs don\u2019t make Christians. Practices do.', by:'Diana Butler Bass, \u201cIntentionality, Practice, and Vitality\u201d' },
   quote2:{ t:'The students are overworked. They don\u2019t have time to think, pray, imagine, or even develop relationships.', by:'Eugene Peterson, \u201cDeveloping a \u2018lived theology\u2019 of the call\u201d' },
-  practice:'Describe teachableness and Nouwen with Bill, and ask whether you have a Bill. Then one page: what kind of person do you want to be in 20 years? A copy goes to a friend, to arrive in 10 years.',
+  practice:'Describe teachableness and Nouwen with Bill, and ask whether you have a Bill. Then write one page on what kind of person you want to be in 20 years. A copy goes to a friend, to arrive in 10 years.',
   sit:'Do I have a Bill in my life? What kind of person do I want to be in 20 years?' },
 
 { id:'u13', gist:'A minimum rhythm, five steps from bed to desk.', date:'Dec 16', unit:'Rhythm of Life', title:'My Morning Rule', w:'peach', sk:'rule', rule:true,
-  idea:[
-    'The assignment: a realistic plan for living my faith, how I hope to be formed into the image of Christ for the sake of others. A first Rhythm is a minimum I do not want to drop below, not an ideal, and not a way to earn points with God.',
-    'My Rule starts the day. Five steps, in this order:'],
+  idea:["The assignment asks for a plan for living my faith, a description of how I hope to be formed into the image of Christ for the sake of others. The handout says a first Rhythm is a minimum I do not want to drop below, and not an ideal or a way to earn points with God.", "My Rule starts the day, in five steps."],
   steps:[
-    ['Rise with prayer','Stand from the bed, lift my hands, say Eph. 5:14. The first word is God\u2019s.'],
+    ['Rise with prayer','Stand from the bed, lift my hands, and say Eph. 5:14. The first words belong to God, before I speak to anyone.'],
     ['Keep silence','Kneel by the bed for 10 minutes, phone untouched.'],
     ['Remember death','Live today as if it were my last, in Christ, in repentance and the hope of the resurrection.'],
-    ['Scripture first at my desk','The desk cleared of tech the day before, the Bible where my hand falls.'],
+    ['Scripture first at my desk','Clear the desk of tech the day before, so the Bible is what my hand finds.'],
     ['Sanctify work','Pray for my students and colleagues on weekdays, my family on weekends.']],
-  readings:['Thompson, Peterson, Nouwen, Brother Lawrence, Vander Zee and Butler Bass carry most of the paper.'],
+  readings:['The handout, \u201cInstructions for developing a personal Rhythm of Life.\u201d'],
   guest:null,
   quote:{ t:'give God the best time of your day, not the dregs. It is hard to listen when you are tired.', by:'Marjorie Thompson, Soul Feast, p. 28' },
   quote2:{ t:'Awake, O sleeper, and arise from the dead, and Christ will shine on you.', by:'Ephesians 5:14 (ESV), step 1 of the Rule' },
@@ -728,13 +701,13 @@ const RESP = {
 };
 
 const THREADS = [
- { h:'Grace and effort', p:'Grace is not opposed to work, it is opposed to earning. The disciplines are things within my power that open me to what is not.', q:'Grace is not opposed to work, it\u2019s opposed to earning.', s:'Class slide', u:['u2','u6','u13'] },
- { h:'Attention is prayer', p:'Weil, Peterson and Augustine all treat attention as the heart of prayer, of study, and of reflection on a life.', q:'Prayer is never the first word, it is always the second word.', s:'Peterson, Working the Angles, p. 32', u:['u6','u10','u11'] },
- { h:'Hurry and silence', p:'Busyness is an escape. Jesus went to a solitary place at dawn, and the fast, the quiet and the Morning Rule all push against the hurry.', q:'A ministry of presence is important. So is a ministry of absence.', s:'Class slide, Mark 1 and Luke 5', u:['u4','u6','u13'] },
- { h:'Formation, not information', p:'What shapes me is what I love and what I practice. Read to be read, study to know God, and mind the hidden curriculum.', q:'In the case of good books, the point is not to see how many of them you can get through, but rather how many can get through to you.', s:'Mortimer Adler (class slide)', u:['u2','u3','u10'] },
- { h:'Community and accountability', p:'Bonhoeffer\u2019s four dangers, the church as the place I learn to live with people I am stuck with, and the people who will hold my Rule with me.', q:'The church is the place where we learn to live with people we are stuck with.', s:'Barbara Brown Taylor (class slide)', u:['u3','u7','u13'] },
- { h:'Teachableness and humility', p:'Calvin\u2019s docilitas, Charry on reverence and humility, a student small as a mouse. The goal is to become less while Christ becomes more.', q:'Knowing about God is not the point; knowing God is.', s:'Class slide on Calvin', u:['u10','u12','u13'] },
- { h:'Body and posture', p:'Prayer is embodied: kneeling, lifted hands, singing the Psalms with all my strength, singing with the whole person.', q:'the person who sings well puts his soul in tune', s:'Athanasius, p. 116 (class slide)', u:['u8','u13'] }
+ { h:'Grace and effort', p:'The disciplines are things within my power that open me to what is not. Grace works against earning, not against effort.', q:'Grace is not opposed to work, it\u2019s opposed to earning.', s:'Class slide', u:['u2','u6','u13'] },
+ { h:'Attention is prayer', p:'Weil, Peterson and Augustine all connect attention to prayer, and to study and reflection as well.', q:'Prayer is never the first word, it is always the second word.', s:'Peterson, Working the Angles, p. 32', u:['u6','u10','u11'] },
+ { h:'Hurry and silence', p:'Vander Zee calls busyness an escape. Jesus went to a solitary place at dawn, and the fast, the quiet and the Morning Rule all push against hurry.', q:'A ministry of presence is important. So is a ministry of absence.', s:'Class slide, Mark 1 and Luke 5', u:['u4','u6','u13'] },
+ { h:'Formation, not information', p:'What shapes me is what I love and what I practice. That applies to reading, to study, and to the hidden curriculum of any community.', q:'In the case of good books, the point is not to see how many of them you can get through, but rather how many can get through to you.', s:'Mortimer Adler (class slide)', u:['u2','u3','u10'] },
+ { h:'Community and accountability', p:'Bonhoeffer\u2019s four dangers, the church as the place I learn to live with people I am stuck with, and the question of who will hold my Rule with me.', q:'The church is the place where we learn to live with people we are stuck with.', s:'Barbara Brown Taylor (class slide)', u:['u3','u7','u13'] },
+ { h:'Teachableness and humility', p:'Calvin\u2019s docilitas, Charry on reverence and humility, and the hope in my Rhythm paper that I become less while Christ becomes more.', q:'Knowing about God is not the point; knowing God is.', s:'Class slide on Calvin', u:['u10','u12','u13'] },
+ { h:'Body and posture', p:'Prayer involves the body in kneeling, lifted hands, and singing the Psalms with all my strength.', q:'the person who sings well puts his soul in tune', s:'Athanasius, p. 116 (class slide)', u:['u8','u13'] }
 ];
 
 const PRACTICES = [
@@ -747,14 +720,14 @@ const PRACTICES = [
 ];
 
 const QUESTIONS = [
- ['What do you want?', 'James K. A. Smith, ch. 1'],
- ['Is there a presence in this text?', 'Class slide, Biblical studies'],
- ['Did I embody what I studied today?', 'Class slide, Theological studies'],
- ['How can I creatively remember and celebrate my baptism identity?', 'Class slide, Unit 1'],
- ['What kind of person do I want to be in 20 years?', 'Peterson, asked on Dec 14'],
- ['Do I have a Bill in my life?', 'Dec 14 prompt, about Nouwen'],
- ['What purposeful limits do I have for technology?', 'Class slide, Technology and the good life'],
- ['What keeps me from praying more? Busy, proud, risk, insecurity, doubt, lack of desire?', 'Class slide, Prayer']
+ ['What do I want?', 'James K. A. Smith, You Are What You Love, ch. 1'],
+ ['Is there a presence in this text?', 'Class slide on biblical studies'],
+ ['Did I embody what I studied today?', 'Class slide on theological studies'],
+ ['How can I creatively remember and celebrate my baptism identity?', 'Class slide on baptism, Sep 14'],
+ ['What kind of person do I want to be in 20 years?', 'Peterson, in the Dec 14 reading'],
+ ['Do I have a Bill in my life?', 'Dec 14 prompt on Nouwen'],
+ ['What purposeful limits do I have for technology?', 'Class slide on technology and the good life'],
+ ['What keeps me from praying more?', 'Class slide on prayer']
 ];
 
 /* ===================================================================
@@ -767,7 +740,7 @@ const $ = s => document.querySelector(s);
 // contents
 $('#toc').innerHTML = U.map(u => `<li><a href="#${u.id}" style="--w:${COLOR[u.w]}"><span class="dot"></span><span class="d">${u.date}</span><span class="t"><b>${u.title}</b><em>${u.gist}</em>${RESP[u.id] ? `<i>My response: ${RESP[u.id].title}</i>` : ''}</span></a></li>`).join('');
 // sticky bar: jump to any class, any section
-$('#nav').innerHTML = U.map(u => `<a href="#${u.id}" style="--w:${COLOR[u.w]}">${u.date}</a>`).join('') + '<a href="#threads">Threads</a><a href="#practices">Practices</a><a href="#questions">Questions</a>';
+$('#nav').innerHTML = '<a href="#top">&uarr; Top</a>' + U.map(u => `<a href="#${u.id}" style="--w:${COLOR[u.w]}">${u.date}</a>`).join('') + '<a href="#threads">Threads</a><a href="#practices">Practices</a><a href="#questions">Questions</a>';
 
 // spreads
 $('#spreads').innerHTML = U.map(u => {
@@ -812,6 +785,10 @@ $('#ledger').innerHTML = PRACTICES.map(p => `
 
 // questions
 $('#q-list').innerHTML = QUESTIONS.map(q => `<div>${q[0]}<small>${q[1]}</small></div>`).join('');
+
+// the back-to-top button appears after a little scrolling
+addEventListener('scroll', () => $('#totop').classList.toggle('show', scrollY > 500), { passive: true });
+$('#totop').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
 
 // motion only while a drawing is on screen, so the page stays light
 if ('IntersectionObserver' in window) {
