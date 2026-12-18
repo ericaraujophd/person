@@ -86,6 +86,7 @@ a { color: inherit; }
 .resp { margin-top: 18px; padding: 16px 22px 12px; background: color-mix(in srgb, var(--w, var(--gold)) 26%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--w, var(--gold)) 60%, var(--line)); border-radius: 3px 14px 4px 10px; transform: rotate(-.4deg); box-shadow: 0 8px 14px -12px rgba(30,24,10,.5); }
 .resp .label { margin-top: 0; font-size: 1.7rem; }
 .resp p { font-family: var(--pen); font-size: 1.65rem; line-height: 1.08; margin: 8px 0; }
+.by { display: block; font-family: var(--body); font-size: .8rem; color: var(--ink-soft); margin: 2px 0 6px; }
 .resp p.qod { font-size: 1.3rem; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 10px; }
 .resp p.qod b { font-weight: 400; color: var(--ink); }
 
@@ -216,6 +217,7 @@ a { color: inherit; }
   .resp { margin-top: 8px; padding: 8px 16px 6px; transform: none; box-shadow: none; }
   .resp .label { font-size: 1.3rem; }
   .resp p { font-size: 1.45rem; margin: 3px 0; }
+  .by { font-size: .7rem; }
   .resp p.qod { font-size: 1.15rem; margin-top: 4px; padding-top: 4px; }
   .rule { gap: 6px 12px; margin: 6px 0 2px; }
   .rule b { font-size: 1.3rem; } .rule span { font-size: .78rem; }
@@ -265,6 +267,7 @@ a { color: inherit; }
   <div class="kicker">CTS 5710 &middot; Fall 2026 &middot; Prof. David Rylaarsdam &middot; Mondays 1:30</div>
   <h1 id="cover-title">Cornerstone: Person</h1>
   <div class="sub">A sketchbook of the semester: the ideas, the readings, the practices, and what I wrote.</div>
+  <div class="kicker" style="margin-top:10px">by Eric Araújo</div>
   <div class="goals">
     <div class="goal"><b>Context</b><span>How my history, beliefs and behavior shape my ability to love God and others.</span></div>
     <div class="goal"><b>Gospel</b><span>The basic disciplines of the Christian life, and the fruit they can bear in disciples.</span></div>
@@ -773,7 +776,7 @@ $('#spreads').innerHTML = U.map(u => {
   const steps = u.steps ? `<div class="rule">${u.steps.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>` : '';
   const R = RESP[u.id];
   // my own words, as a note pasted on the page; omitted when nothing was written that week
-  const resp = R ? `<div class="resp"><span class="label">In my words: ${R.title}</span>${R.ex.map(t => `<p>\u201c${t}\u201d</p>`).join('')}${R.qod ? `<p class="qod"><b>Quote of the day.</b> ${R.qod}</p>` : ''}</div>` : '';
+  const resp = R ? `<div class="resp"><span class="label">In my words: ${R.title}</span>${R.ex.map(t => `<p>\u201c${t}\u201d</p>`).join('')}<span class="by">Eric Ara\u00fajo, \u201c${R.title}\u201d</span>${R.qod ? `<p class="qod"><b>Quote of the day.</b> ${R.qod}</p>` : ''}</div>` : '';
   return `
 <section class="sheet spread" id="${u.id}" style="--w:${c}" aria-labelledby="h-${u.id}">
   <div class="top"><span class="date">${u.date}</span><h2 id="h-${u.id}">${u.title}</h2><span class="unit">${u.unit}</span></div>
@@ -805,7 +808,7 @@ $('#thread-list').innerHTML = THREADS.map(t => `
 // practices
 $('#ledger').innerHTML = PRACTICES.map(p => `
   <div class="prac"><div><h3>${p.h}</h3><span class="when">${p.when}</span></div>
-  <div><p>${p.what}</p>${p.mine ? `<div class="mine"><p>\u201c${p.mine}\u201d</p></div>` : ''}</div></div>`).join('');
+  <div><p>${p.what}</p>${p.mine ? `<div class="mine"><p>\u201c${p.mine}\u201d</p><span class="by">Eric Ara\u00fajo</span></div>` : ''}</div></div>`).join('');
 
 // questions
 $('#q-list').innerHTML = QUESTIONS.map(q => `<div>${q[0]}<small>${q[1]}</small></div>`).join('');
