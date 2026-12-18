@@ -106,16 +106,18 @@ a { color: inherit; }
 /* ----- contents ----------------------------------------------------- */
 .toc { --w: var(--blue); }
 .toc h2 { font-size: 2.4rem; margin-bottom: 14px; }
-.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 22px; }
+/* newspaper columns: the dates run top to bottom in the left column, then continue at the top of the right one */
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2 300px; column-gap: 28px; }
+.toc li { break-inside: avoid; margin-bottom: 8px; }
 .toc a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; padding: 5px 4px; border-bottom: 1px dashed var(--line); }
 .toc a:hover { border-bottom-color: var(--ink); }
-.toc .d { font-family: var(--pen); font-size: 1.35rem; min-width: 3.6em; color: var(--ink-soft); }
+.toc .d { font-family: var(--pen); font-size: 1.35rem; line-height: 1; margin-top: 1px; min-width: 3.6em; color: var(--ink-soft); }
 .toc .t { font-size: .95rem; line-height: 1.25; }
 .toc .t b { display: block; font-weight: 400; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .toc .t em { display: block; font-style: normal; color: var(--ink-soft); font-size: .86rem; margin-top: 2px; }
 .toc .t i { display: block; font-style: normal; font-family: var(--pen); font-size: 1.15rem; margin-top: 2px; }
 .toc a { align-items: flex-start; }
-.toc .dot { margin-top: 8px; }
+.toc .dot { margin-top: 5px; }
 .toc .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--w); flex: none; align-self: center; box-shadow: 0 0 0 1px var(--ink-soft); }
 
 /* ----- spread ------------------------------------------------------- */
